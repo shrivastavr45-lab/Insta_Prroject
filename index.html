@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Project Clarity — DPDP-compliant Privacy & Consent for Instagram India">
+  <title>Project Clarity | Instagram</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app" class="app" role="application" aria-label="Instagram Project Clarity Prototype">
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+
+    <!-- Offline Banner -->
+    <div id="offline-banner" class="offline-banner" hidden role="alert">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+      <span>You're offline. Some features are unavailable.</span>
+    </div>
+
+    <!-- Phone Frame -->
+    <div class="phone-frame">
+      <div class="status-bar" aria-hidden="true">
+        <span class="status-time">9:41</span>
+        <div class="status-icons">
+          <svg width="16" height="12" viewBox="0 0 16 12"><path d="M1 4.5C1 3.67 1.67 3 2.5 3h11c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5h-11C1.67 11 1 10.33 1 9.5v-5z" fill="currentColor"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2C5.24 2 2.77 3.11 1 5l1.5 1.5C4.13 5.17 6 4.5 8 4.5s3.87.67 5.5 2L15 5c-1.77-1.89-4.24-3-7-3z" fill="currentColor"/></svg>
+          <svg width="24" height="12" viewBox="0 0 24 12"><rect x="1" y="1" width="20" height="10" rx="2" stroke="currentColor" fill="none" stroke-width="1"/><rect x="22" y="4" width="1.5" height="4" rx="0.5" fill="currentColor"/><rect x="2.5" y="2.5" width="14" height="7" rx="1" fill="currentColor"/></svg>
+        </div>
+      </div>
+
+      <main id="screen-container" class="screen-container" tabindex="-1"></main>
+    </div>
+
+    <!-- Bottom Sheet Overlay -->
+    <div id="sheet-overlay" class="sheet-overlay" hidden>
+      <div class="sheet-backdrop" id="sheet-backdrop"></div>
+      <div id="bottom-sheet" class="bottom-sheet" role="dialog" aria-modal="true">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div id="sheet-content" class="sheet-content"></div>
+      </div>
+    </div>
+
+    <!-- Dialog Overlay -->
+    <div id="dialog-overlay" class="dialog-overlay" hidden>
+      <div class="dialog-backdrop" id="dialog-backdrop"></div>
+      <div id="dialog" class="dialog" role="alertdialog" aria-modal="true">
+        <div id="dialog-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

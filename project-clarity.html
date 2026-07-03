@@ -1,0 +1,3816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Project Clarity — DPDP-compliant Privacy & Consent for Instagram India">
+  <title>Project Clarity | Instagram</title>
+  <style>
+/* Project Clarity — Instagram Design System */
+
+:root {
+  --ig-primary: #0095F6;
+  --ig-primary-pressed: #0081D6;
+  --ig-primary-disabled: rgba(0, 149, 246, 0.3);
+  --ig-background: #000000;
+  --ig-surface: #121212;
+  --ig-surface-elevated: #1C1C1E;
+  --ig-surface-highlight: #262626;
+  --ig-border: #363636;
+  --ig-border-light: #262626;
+  --ig-text-primary: #F5F5F5;
+  --ig-text-secondary: #A8A8A8;
+  --ig-text-tertiary: #737373;
+  --ig-text-link: #0095F6;
+  --ig-error: #ED4956;
+  --ig-success: #58C322;
+  --ig-warning: #F6B800;
+  --ig-badge: #ED4956;
+
+  --ig-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --ig-font-size-xs: 11px;
+  --ig-font-size-sm: 12px;
+  --ig-font-size-base: 14px;
+  --ig-font-size-md: 16px;
+  --ig-font-size-lg: 18px;
+  --ig-font-size-xl: 22px;
+  --ig-font-size-2xl: 28px;
+
+  --ig-spacing-xs: 4px;
+  --ig-spacing-sm: 8px;
+  --ig-spacing-md: 12px;
+  --ig-spacing-base: 16px;
+  --ig-spacing-lg: 20px;
+  --ig-spacing-xl: 24px;
+  --ig-spacing-2xl: 32px;
+
+  --ig-radius-sm: 8px;
+  --ig-radius-md: 12px;
+  --ig-radius-lg: 16px;
+  --ig-radius-full: 9999px;
+
+  --ig-touch-target: 44px;
+  --ig-nav-height: 44px;
+  --ig-tab-bar-height: 50px;
+  --ig-status-bar-height: 44px;
+
+  --ig-transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --ig-transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --ig-transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --ig-transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --ig-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --ig-elevation-2: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --ig-elevation-3: 0 8px 24px rgba(0, 0, 0, 0.4);
+
+  --phone-width: 390px;
+  --phone-height: 844px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--ig-font-family);
+  background: #0a0a0a;
+  color: var(--ig-text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.app {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Phone Frame */
+.phone-frame {
+  width: var(--phone-width);
+  height: var(--phone-height);
+  background: var(--ig-background);
+  border-radius: 40px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 0 0 3px #1a1a1a, 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+}
+
+.status-bar {
+  height: var(--ig-status-bar-height);
+  padding: 12px 24px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  z-index: 100;
+}
+
+.status-time {
+  font-size: var(--ig-font-size-md);
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.screen-container {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Screen Transitions */
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  background: var(--ig-background);
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity var(--ig-transition-base), transform var(--ig-transition-base);
+  pointer-events: none;
+}
+
+.screen.active {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.screen.exit-left {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.screen.exit-right {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+/* Navigation Bar */
+.nav-bar {
+  height: var(--ig-nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--ig-spacing-base);
+  border-bottom: 0.5px solid var(--ig-border-light);
+  background: var(--ig-background);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav-bar-title {
+  font-size: var(--ig-font-size-md);
+  font-weight: 600;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav-btn {
+  min-width: var(--ig-touch-target);
+  min-height: var(--ig-touch-target);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--ig-text-primary);
+  cursor: pointer;
+  border-radius: var(--ig-radius-sm);
+  transition: opacity var(--ig-transition-fast);
+  padding: var(--ig-spacing-sm);
+}
+
+.nav-btn:active { opacity: 0.6; }
+.nav-btn--primary { color: var(--ig-primary); font-weight: 600; font-size: var(--ig-font-size-md); }
+
+/* Tab Bar */
+.tab-bar {
+  height: var(--ig-tab-bar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-top: 0.5px solid var(--ig-border-light);
+  background: var(--ig-background);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  position: sticky;
+  bottom: 0;
+  z-index: 50;
+}
+
+.tab-item {
+  min-width: var(--ig-touch-target);
+  min-height: var(--ig-touch-target);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--ig-text-primary);
+  cursor: pointer;
+  position: relative;
+}
+
+.tab-item:active { opacity: 0.6; }
+
+/* Typography */
+.text-xs { font-size: var(--ig-font-size-xs); }
+.text-sm { font-size: var(--ig-font-size-sm); }
+.text-base { font-size: var(--ig-font-size-base); }
+.text-md { font-size: var(--ig-font-size-md); }
+.text-lg { font-size: var(--ig-font-size-lg); }
+.text-xl { font-size: var(--ig-font-size-xl); }
+.text-2xl { font-size: var(--ig-font-size-2xl); }
+.text-secondary { color: var(--ig-text-secondary); }
+.text-tertiary { color: var(--ig-text-tertiary); }
+.text-link { color: var(--ig-text-link); }
+.text-success { color: var(--ig-success); }
+.text-error { color: var(--ig-error); }
+.text-warning { color: var(--ig-warning); }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ig-spacing-sm);
+  min-height: var(--ig-touch-target);
+  padding: 0 var(--ig-spacing-base);
+  border-radius: var(--ig-radius-sm);
+  font-size: var(--ig-font-size-md);
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  transition: all var(--ig-transition-fast);
+  text-decoration: none;
+}
+
+.btn:active { transform: scale(0.98); }
+.btn--primary { background: var(--ig-primary); color: #fff; box-shadow: var(--ig-elevation-1); }
+.btn--primary:active { background: var(--ig-primary-pressed); box-shadow: none; }
+.btn--primary:disabled { background: var(--ig-primary-disabled); cursor: not-allowed; transform: none; box-shadow: none; }
+.btn--secondary { background: var(--ig-surface-highlight); color: var(--ig-text-primary); }
+.btn--outline { background: transparent; color: var(--ig-primary); border: 1px solid var(--ig-primary); }
+.btn--ghost { background: transparent; color: var(--ig-primary); }
+.btn--danger { background: var(--ig-error); color: #fff; box-shadow: var(--ig-elevation-1); }
+.btn--full { width: 100%; }
+.btn--sm { min-height: 36px; font-size: var(--ig-font-size-base); padding: 0 var(--ig-spacing-md); }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover { background: var(--ig-primary-pressed); box-shadow: var(--ig-elevation-2); }
+  .btn--danger:hover { filter: brightness(1.08); box-shadow: var(--ig-elevation-2); }
+  .btn--secondary:hover { background: var(--ig-border); }
+  .btn--outline:hover, .btn--ghost:hover { background: rgba(0, 149, 246, 0.1); }
+  .nav-btn:hover { background: var(--ig-surface-highlight); }
+  .list-item:hover, .recommended-action:hover, .faq-question:hover { background: var(--ig-surface); }
+  .tab-item:hover { opacity: 0.85; }
+}
+
+/* Cards */
+.card {
+  background: var(--ig-surface);
+  border-radius: var(--ig-radius-md);
+  padding: var(--ig-spacing-base);
+  border: 0.5px solid var(--ig-border-light);
+  box-shadow: var(--ig-elevation-1);
+  transition: box-shadow var(--ig-transition-base), border-color var(--ig-transition-base);
+}
+
+.card--interactive {
+  cursor: pointer;
+  transition: background var(--ig-transition-fast), transform var(--ig-transition-fast), box-shadow var(--ig-transition-fast);
+}
+
+.card--interactive:active {
+  background: var(--ig-surface-highlight);
+  transform: scale(0.99);
+  box-shadow: var(--ig-elevation-1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card--interactive:hover {
+    border-color: var(--ig-border);
+    box-shadow: var(--ig-elevation-2);
+  }
+}
+
+/* List Items */
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ig-spacing-md);
+  padding: var(--ig-spacing-md) var(--ig-spacing-base);
+  min-height: var(--ig-touch-target);
+  cursor: pointer;
+  transition: background var(--ig-transition-fast);
+}
+
+.list-item:active { background: var(--ig-surface-highlight); }
+
+.list-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.list-item-title {
+  font-size: var(--ig-font-size-md);
+  font-weight: 400;
+}
+
+.list-item-subtitle {
+  font-size: var(--ig-font-size-sm);
+  color: var(--ig-text-secondary);
+  margin-top: 2px;
+}
+
+.list-divider {
+  height: 0.5px;
+  background: var(--ig-border-light);
+  margin-left: 56px;
+}
+
+/* Toggle Switch */
+.toggle {
+  position: relative;
+  width: 51px;
+  height: 31px;
+  flex-shrink: 0;
+}
+
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.toggle-track {
+  position: absolute;
+  inset: 0;
+  background: var(--ig-border);
+  border-radius: var(--ig-radius-full);
+  cursor: pointer;
+  transition: background var(--ig-transition-base);
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform var(--ig-transition-spring);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.toggle input:checked + .toggle-track {
+  background: var(--ig-success);
+}
+
+.toggle input:checked + .toggle-track .toggle-thumb {
+  transform: translateX(20px);
+}
+
+.toggle input:disabled + .toggle-track {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.toggle input:focus-visible + .toggle-track {
+  outline: 2px solid var(--ig-primary);
+  outline-offset: 2px;
+}
+
+.toggle input:active:not(:disabled) + .toggle-track .toggle-thumb {
+  width: 30px;
+}
+
+.toggle input:checked:active:not(:disabled) + .toggle-track .toggle-thumb {
+  transform: translateX(17px);
+}
+
+/* Progress Ring */
+.score-ring {
+  position: relative;
+  width: 160px;
+  height: 160px;
+}
+
+.score-ring svg {
+  transform: rotate(-90deg);
+}
+
+.score-ring-bg {
+  fill: none;
+  stroke: var(--ig-surface-highlight);
+  stroke-width: 8;
+}
+
+.score-ring-fill {
+  fill: none;
+  stroke: var(--ig-primary);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.score-ring-value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-number {
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.score-max {
+  font-size: var(--ig-font-size-sm);
+  color: var(--ig-text-secondary);
+  margin-top: 4px;
+}
+
+/* Progress Bar */
+.progress-bar {
+  height: 4px;
+  background: var(--ig-surface-highlight);
+  border-radius: var(--ig-radius-full);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--ig-primary);
+  border-radius: var(--ig-radius-full);
+  transition: width var(--ig-transition-slow);
+}
+
+.progress-bar--animated .progress-bar-fill {
+  animation: progressPulse 2s ease-in-out infinite;
+}
+
+@keyframes progressPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* Privacy Banner */
+.privacy-banner {
+  margin: var(--ig-spacing-sm) var(--ig-spacing-base);
+  padding: var(--ig-spacing-md) var(--ig-spacing-base);
+  background: linear-gradient(135deg, #0d2137 0%, #1a1a2e 100%);
+  border: 0.5px solid rgba(0, 149, 246, 0.3);
+  border-radius: var(--ig-radius-md);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ig-spacing-md);
+  cursor: pointer;
+  transition: transform var(--ig-transition-base), opacity var(--ig-transition-base);
+  animation: bannerSlideIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+@keyframes bannerSlideIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.privacy-banner:active { transform: scale(0.99); }
+
+@media (hover: hover) and (pointer: fine) {
+  .privacy-banner:hover {
+    border-color: rgba(0, 149, 246, 0.5);
+    box-shadow: var(--ig-elevation-2);
+  }
+}
+
+.privacy-banner-icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(0, 149, 246, 0.15);
+  border-radius: var(--ig-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--ig-primary);
+}
+
+.privacy-banner-content { flex: 1; min-width: 0; }
+
+.privacy-banner-title {
+  font-size: var(--ig-font-size-base);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.privacy-banner-text {
+  font-size: var(--ig-font-size-sm);
+  color: var(--ig-text-secondary);
+  line-height: 1.4;
+}
+
+.privacy-banner-cta {
+  font-size: var(--ig-font-size-sm);
+  color: var(--ig-primary);
+  font-weight: 600;
+  margin-top: var(--ig-spacing-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.trust-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--ig-font-size-xs);
+  color: var(--ig-success);
+  margin-top: var(--ig-spacing-xs);
+}
+
+/* IG Header */
+.ig-header {
+  justify-content: space-between;
+  padding: 0 var(--ig-spacing-base);
+}
+
+.ig-wordmark {
+  font-family: 'Grand Hotel', 'Segoe Script', cursive;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  color: var(--ig-text-primary);
+  position: static;
+  transform: none;
+}
+
+.ig-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dm-badge {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  background: var(--ig-error);
+  border-radius: var(--ig-radius-full);
+  font-size: 9px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--ig-background);
+}
+
+/* Stories Rail */
+.stories-rail {
+  display: flex;
+  gap: 14px;
+  padding: var(--ig-spacing-md) var(--ig-spacing-base);
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 0.5px solid var(--ig-border-light);
+}
+
+.stories-rail::-webkit-scrollbar { display: none; }
+
+.story-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  width: 64px;
+}
+
+.story-ring {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: var(--ig-surface-highlight);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  transition: transform var(--ig-transition-fast);
+}
+
+.story-item:active .story-ring { transform: scale(0.94); }
+
+.story-ring--seen { background: var(--ig-border); }
+
+.story-ring--you,
+.story-ring:not(.story-ring--seen):not(.story-ring--you) {
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+
+.story-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--ig-surface-elevated);
+  border: 2.5px solid var(--ig-background);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--ig-font-size-sm);
+  font-weight: 600;
+  color: var(--ig-text-primary);
+}
+
+.story-add {
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ig-primary);
+  border: 2px solid var(--ig-background);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.story-add svg { width: 10px; height: 10px; }
+
+.story-name {
+  font-size: 11px;
+  color: var(--ig-text-secondary);
+  max-width: 64px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Feed header extras */
+.feed-header-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.feed-header-info .font-semibold {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.feed-meta {
+  font-size: 11px;
+  color: var(--ig-text-tertiary);
+  margin-top: 1px;
+}
+
+.feed-more {
+  background: none;
+  border: none;
+  color: var(--ig-text-primary);
+  padding: 8px;
+  cursor: pointer;
+}
+
+.feed-likes {
+  padding: 2px var(--ig-spacing-base) 4px;
+  font-size: var(--ig-font-size-sm);
+}
+
+.feed-comments-link {
+  padding: 2px var(--ig-spacing-base) var(--ig-spacing-sm);
+  font-size: var(--ig-font-size-sm);
+  color: var(--ig-text-tertiary);
+  cursor: pointer;
+}
+
+.feed-post {
+  border-bottom: 0.5px solid var(--ig-border-light);
+}
+
+.feed-header {
+  display: flex;
+  align-items: center;
+  gap: var(--ig-spacing-md);
+  padding: var(--ig-spacing-md) var(--ig-spacing-base);
+}
+
+.feed-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  padding: 2px;
+}
+
+.feed-avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--ig-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.feed-image {
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--ig-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ig-text-tertiary);
+  font-size: var(--ig-font-size-sm);
+  overflow: hidden;
+  position: relative;
+}
+
+.feed-image svg {
+  display: block;
+  transition: transform 6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.feed-post:active .feed-image svg {
+  transform: scale(1.04);
+}
+
+.feed-actions {
+  display: flex;
+  gap: var(--ig-spacing-base);
+  padding: var(--ig-spacing-sm) var(--ig-spacing-base);
+}
+
+.feed-actions button {
+  background: none;
+  border: none;
+  color: var(--ig-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  cursor: pointer;
+  transition: transform var(--ig-transition-fast), color var(--ig-transition-fast);
+}
+
+.feed-actions button:active { transform: scale(0.85); color: var(--ig-error); }
+
+@media (hover: hover) and (pointer: fine) {
+  .feed-actions button:hover { opacity: 0.7; }
+}
+
+.feed-caption {
+  padding: 0 var(--ig-spacing-base) var(--ig-spacing-md);
+  font-size: var(--ig-font-size-base);
+  line-height: 1.4;
+}
+
+/* Hub Dashboard */
+.hub-header {
+  padding: var(--ig-spacing-base);
+  text-align: center;
+}
+
+.hub-score-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--ig-spacing-xl) var(--ig-spacing-base);
+  gap: var(--ig-spacing-md);
+}
+
+.hub-score-label {
+  font-size: var(--ig-font-size-sm);
+  color: var(--ig-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.hub-score-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--ig-font-size-sm);
+  padding: 4px 10px;
+  border-radius: var(--ig-radius-full);
+  background: rgba(88, 195, 34, 0.15);
+  color: var(--ig-success);
+  animation: fadeInUp 0.5s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ig-spacing-lg) var(--ig-spacing-base) var(--ig-spacing-sm);
+}
+
+.section-title {
+  font-size: var(--ig-font-size-md);
+  font-weight: 600;
+}
+
+.section-action {
+  font-size: var(--ig-font-size-sm);
+  color: var(--ig-primary);
+  font-weight: 600;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ig-spacing-sm);
+  padding: 0 var(--ig-spacing-base) var(--ig-spacing-base);
+}
+
+.hub-grid-item {
+  background: var(--ig-surface);
+  border-radius: var(--ig-radius-md);
+  padding: var(--ig-spacing-base);
+  border: 0.5px solid var(--ig-border-light);
+  cursor: pointer;
+  transition: background var(--ig-transition-fast);
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ig-spacing-sm);
+}
+
+.hub-grid-item:active { background: var(--ig-surface-highlight); }
+
+.hub-grid-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--ig-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ig-surface-highlight);
+  color: var(--ig-text-primary);
+}
+
+.hub-grid-label {
+  font-size: var(--ig-font-size-sm);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* Activity Feed */
+.activity-item {
+  display: flex;
+  gap: var(--ig-spacing-md);
+  padding: var(--ig-spacing-md) var(--ig-spacing-base);
+}
+
+.activity-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.activity-dot--granted { background: var(--ig-success); }
+.activity-dot--withdrawn { background: var(--ig-warning); }
+.activity-dot--policy { background: var(--ig-primary); }
+
+/* Consent Category */
+.consent-category {
+  border-bottom: 0.5px solid var(--ig-border-light);
+  animation: rowFadeIn 0.4s cubic-bezier(0.34, 1.2, 0.64, 1) backwards;
+}
+
+.consent-category:nth-child(1) { animation-delay: 0.02s; }
+.consent-category:nth-child(2) { animation-delay: 0.06s; }
+.consent-category:nth-child(3) { animation-delay: 0.10s; }
+.consent-category:nth-child(4) { animation-delay: 0.14s; }
+.consent-category:nth-child(5) { animation-delay: 0.18s; }
+.consent-category:nth-child(6) { animation-delay: 0.22s; }
+.consent-category:nth-child(7) { animation-delay: 0.26s; }
+.consent-category:nth-child(8) { animation-delay: 0.30s; }
+.consent-category:nth-child(9) { animation-delay: 0.34s; }
+
+@keyframes rowFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.consent-category-header {
+  display: flex;
+  align-items: center;
+  gap: var(--ig-spacing-md);
+  padding: var(--ig-spacing-base);
+  cursor: pointer;
+  transition: background var(--ig-transition-fast);
+}
+
+.consent-category-header:active { background: var(--ig-surface-highlight); }
+
+@media (hover: hover) and (pointer: fine) {
+  .consent-category-header:hover { background: var(--ig-surface); }
+}
+
+.consent-category-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--ig-radius-sm);
+  background: var(--ig-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.consent-category-info { flex: 1; }
+
+.consent-category-name {
+  font-size: var(--ig-font-size-md);
+  font-weight: 600;
+}
+
+.consent-category-count {
+  font-size: var(--ig-font-size-sm);
+  color: var(--ig-text-secondary);
+}
+
+.consent-permission {
+  border-top: 0.5px solid var(--ig-border-light);
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height var(--ig-transition-slow);
+}
+
+.consent-category.expanded .consent-permission {
+  max-height: 500px;
+}
+
+.permission-row {
+  padding: var(--ig-spacing-md) var(--ig-spacing-base) var(--ig-spacing-md) 68px;
+}
+
+.permission-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ig-spacing-md);
+}
+
+.permission-name {
+  font-size: var(--ig-font-size-base);
+  font-weight: 500;
+}
+
+.permission-purpose {
+  font-size: var(--ig-font-size-sm);
+  color: var(--ig-text-secondary);
+  margin-top: 2px;
+}
+
+.permission-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--ig-font-size-xs);
+  padding: 2px 8px;
+  border-radius: var(--ig-radius-full);
+  margin-top: var(--ig-spacing-xs);
+}
+
+.permission-status--on {
+  background: rgba(88, 195, 34, 0.15);
+  color: var(--ig-success);
+}
+
+.permission-status--off {
+  background: rgba(115, 115, 115, 0.15);
+  color: var(--ig-text-tertiary);
+}
+
+.permission-status--required {
+  background: rgba(0, 149, 246, 0.15);
+  color: var(--ig-primary);
+}
+
+.permission-details {
+  margin-top: var(--ig-spacing-md);
+  padding: var(--ig-spacing-md);
+  background: var(--ig-surface);
+  border-radius: var(--ig-radius-sm);
+  font-size: var(--ig-font-size-sm);
+  color: var(--ig-text-secondary);
+  line-height: 1.5;
+  display: none;
+}
+
+.permission-row.expanded .permission-details { display: block; }
+
+.learn-more-btn {
+  font-size: var(--ig-font-size-sm);
+  color: var(--ig-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  padding: var(--ig-spacing-xs) 0;
+  margin-top: var(--ig-spacing-xs);
+  min-height: var(--ig-touch-target);
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Review Changes */
+.review-change {
+  padding: var(--ig-spacing-base);
+  border-bottom: 0.5px solid var(--ig-border-light);
+}
+
+.review-change-header {
+  font-size: var(--ig-font-size-sm);
+  color: var(--ig-text-secondary);
+  margin-bottom: var(--ig-spacing-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  font-weight: 600;
+}
+
+.review-permission-flow {
+  display: flex;
+  align-items: center;
+  gap: var(--ig-spacing-md);
+  margin-bottom: var(--ig-spacing-md);
+}
+
+.review-status {
+  flex: 1;
+  padding: var(--ig-spacing-md);
+  border-radius: var(--ig-radius-sm);
+  text-align: center;
+}
+
+.review-status--old {
+  background: var(--ig-surface);
+  border: 0.5px solid var(--ig-border);
+}
+
+.review-status--new {
+  background: rgba(0, 149, 246, 0.1);
+  border: 0.5px solid rgba(0, 149, 246, 0.3);
+}
+
+.review-status-label {
+  font-size: var(--ig-font-size-xs);
+  color: var(--ig-text-tertiary);
+  margin-bottom: 4px;
+}
+
+.review-status-value {
+  font-size: var(--ig-font-size-base);
+  font-weight: 600;
+}
+
+.review-arrow {
+  color: var(--ig-text-tertiary);
+  flex-shrink: 0;
+}
+
+.review-impact {
+  display: grid;
+  gap: var(--ig-spacing-sm);
+}
+
+.review-impact-item {
+  display: flex;
+  gap: var(--ig-spacing-sm);
+  font-size: var(--ig-font-size-sm);
+  line-height: 1.4;
+}
+
+.review-impact-label {
+  color: var(--ig-text-tertiary);
+  min-width: 100px;
+  flex-shrink: 0;
+}
+
+.review-meta {
+  margin-top: var(--ig-spacing-md);
+  padding-top: var(--ig-spacing-md);
+  border-top: 0.5px solid var(--ig-border-light);
+  display: grid;
+  gap: var(--ig-spacing-xs);
+  font-size: var(--ig-font-size-sm);
+}
+
+/* Success Screen */
+.success-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ig-spacing-2xl) var(--ig-spacing-base);
+  text-align: center;
+  min-height: 100%;
+}
+
+.success-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(88, 195, 34, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ig-success);
+  margin-bottom: var(--ig-spacing-xl);
+  animation: successPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  transform: scale(0);
+}
+
+@keyframes successPop {
+  to { transform: scale(1); }
+}
+
+.success-title {
+  font-size: var(--ig-font-size-xl);
+  font-weight: 700;
+  margin-bottom: var(--ig-spacing-sm);
+}
+
+.success-subtitle {
+  font-size: var(--ig-font-size-base);
+  color: var(--ig-text-secondary);
+  line-height: 1.5;
+  margin-bottom: var(--ig-spacing-2xl);
+  max-width: 280px;
+}
+
+.success-details {
+  width: 100%;
+  background: var(--ig-surface);
+  border-radius: var(--ig-radius-md);
+  padding: var(--ig-spacing-base);
+  margin-bottom: var(--ig-spacing-xl);
+  text-align: left;
+}
+
+.success-detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--ig-spacing-sm) 0;
+  font-size: var(--ig-font-size-sm);
+}
+
+.success-detail-row + .success-detail-row {
+  border-top: 0.5px solid var(--ig-border-light);
+}
+
+.success-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ig-spacing-sm);
+}
+
+/* Receipt */
+.receipt {
+  margin: var(--ig-spacing-base);
+  background: var(--ig-surface);
+  border-radius: var(--ig-radius-md);
+  border: 0.5px solid var(--ig-border-light);
+  overflow: hidden;
+}
+
+.receipt-header {
+  padding: var(--ig-spacing-xl) var(--ig-spacing-base);
+  text-align: center;
+  border-bottom: 1px dashed var(--ig-border);
+}
+
+.receipt-logo {
+  font-size: var(--ig-font-size-lg);
+  font-weight: 700;
+  margin-bottom: var(--ig-spacing-xs);
+}
+
+.receipt-type {
+  font-size: var(--ig-font-size-sm);
+  color: var(--ig-text-secondary);
+}
+
+.receipt-body {
+  padding: var(--ig-spacing-base);
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--ig-spacing-sm) 0;
+  font-size: var(--ig-font-size-sm);
+}
+
+.receipt-row-label { color: var(--ig-text-secondary); }
+
+.receipt-section {
+  margin-top: var(--ig-spacing-md);
+  padding-top: var(--ig-spacing-md);
+  border-top: 0.5px solid var(--ig-border-light);
+}
+
+.receipt-section-title {
+  font-size: var(--ig-font-size-xs);
+  color: var(--ig-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  margin-bottom: var(--ig-spacing-sm);
+}
+
+.receipt-permission {
+  display: flex;
+  align-items: center;
+  gap: var(--ig-spacing-sm);
+  padding: var(--ig-spacing-xs) 0;
+  font-size: var(--ig-font-size-sm);
+}
+
+.receipt-footer {
+  padding: var(--ig-spacing-base);
+  background: var(--ig-surface-highlight);
+  text-align: center;
+  font-size: var(--ig-font-size-xs);
+  color: var(--ig-text-tertiary);
+  line-height: 1.5;
+}
+
+/* Timeline */
+.timeline {
+  padding: var(--ig-spacing-base);
+}
+
+.timeline-group {
+  margin-bottom: var(--ig-spacing-xl);
+}
+
+.timeline-date {
+  font-size: var(--ig-font-size-sm);
+  font-weight: 600;
+  color: var(--ig-text-secondary);
+  margin-bottom: var(--ig-spacing-md);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.timeline-event {
+  display: flex;
+  gap: var(--ig-spacing-md);
+  margin-bottom: var(--ig-spacing-base);
+  cursor: pointer;
+}
+
+.timeline-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 12px;
+  flex-shrink: 0;
+}
+
+.timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.timeline-dot--granted { background: var(--ig-success); }
+.timeline-dot--withdrawn { background: var(--ig-warning); }
+.timeline-dot--policy { background: var(--ig-primary); }
+
+.timeline-connector {
+  width: 2px;
+  flex: 1;
+  background: var(--ig-border);
+  margin: 4px 0;
+  min-height: 20px;
+}
+
+.timeline-content {
+  flex: 1;
+  padding-bottom: var(--ig-spacing-md);
+}
+
+.timeline-title {
+  font-size: var(--ig-font-size-base);
+  font-weight: 500;
+}
+
+.timeline-desc {
+  font-size: var(--ig-font-size-sm);
+  color: var(--ig-text-secondary);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.timeline-details {
+  margin-top: var(--ig-spacing-sm);
+  padding: var(--ig-spacing-md);
+  background: var(--ig-surface);
+  border-radius: var(--ig-radius-sm);
+  font-size: var(--ig-font-size-sm);
+  display: none;
+}
+
+.timeline-event.expanded .timeline-details { display: block; }
+
+/* Download / Delete */
+.process-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--ig-spacing-2xl) var(--ig-spacing-base);
+  text-align: center;
+}
+
+.process-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--ig-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--ig-spacing-xl);
+  color: var(--ig-primary);
+}
+
+.process-title {
+  font-size: var(--ig-font-size-lg);
+  font-weight: 600;
+  margin-bottom: var(--ig-spacing-sm);
+}
+
+.process-desc {
+  font-size: var(--ig-font-size-base);
+  color: var(--ig-text-secondary);
+  line-height: 1.5;
+  margin-bottom: var(--ig-spacing-xl);
+  max-width: 300px;
+}
+
+.process-progress {
+  width: 100%;
+  margin-bottom: var(--ig-spacing-xl);
+}
+
+.process-stats {
+  width: 100%;
+  display: grid;
+  gap: var(--ig-spacing-sm);
+}
+
+.process-stat {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--ig-font-size-sm);
+  padding: var(--ig-spacing-sm) 0;
+}
+
+.warning-box {
+  margin: var(--ig-spacing-base);
+  padding: var(--ig-spacing-base);
+  background: rgba(237, 73, 86, 0.1);
+  border: 0.5px solid rgba(237, 73, 86, 0.3);
+  border-radius: var(--ig-radius-md);
+}
+
+.warning-box-title {
+  font-size: var(--ig-font-size-base);
+  font-weight: 600;
+  color: var(--ig-error);
+  margin-bottom: var(--ig-spacing-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--ig-spacing-sm);
+}
+
+.warning-box-text {
+  font-size: var(--ig-font-size-sm);
+  color: var(--ig-text-secondary);
+  line-height: 1.5;
+}
+
+.warning-list {
+  margin-top: var(--ig-spacing-md);
+  padding-left: var(--ig-spacing-base);
+}
+
+.warning-list li {
+  font-size: var(--ig-font-size-sm);
+  color: var(--ig-text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--ig-spacing-xs);
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ig-spacing-2xl) var(--ig-spacing-base);
+  text-align: center;
+  min-height: 300px;
+}
+
+.empty-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--ig-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--ig-spacing-base);
+  color: var(--ig-text-tertiary);
+}
+
+.empty-title {
+  font-size: var(--ig-font-size-md);
+  font-weight: 600;
+  margin-bottom: var(--ig-spacing-xs);
+}
+
+.empty-desc {
+  font-size: var(--ig-font-size-sm);
+  color: var(--ig-text-secondary);
+  line-height: 1.5;
+  max-width: 260px;
+}
+
+/* Error State */
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--ig-spacing-2xl) var(--ig-spacing-base);
+  text-align: center;
+}
+
+.error-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(237, 73, 86, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ig-error);
+  margin-bottom: var(--ig-spacing-base);
+}
+
+/* FAQ */
+.faq-item {
+  border-bottom: 0.5px solid var(--ig-border-light);
+}
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ig-spacing-base);
+  cursor: pointer;
+  font-size: var(--ig-font-size-base);
+  font-weight: 500;
+  min-height: var(--ig-touch-target);
+  transition: background var(--ig-transition-fast);
+}
+
+.faq-question:active { background: var(--ig-surface-highlight); }
+
+.faq-answer {
+  padding: 0 var(--ig-spacing-base) var(--ig-spacing-base);
+  font-size: var(--ig-font-size-sm);
+  color: var(--ig-text-secondary);
+  line-height: 1.5;
+  display: none;
+}
+
+.faq-item.expanded .faq-answer { display: block; }
+
+.faq-chevron {
+  transition: transform var(--ig-transition-base);
+  color: var(--ig-text-tertiary);
+}
+
+.faq-item.expanded .faq-chevron { transform: rotate(180deg); }
+
+/* Recommended Action */
+.recommended-action {
+  display: flex;
+  gap: var(--ig-spacing-md);
+  padding: var(--ig-spacing-md) var(--ig-spacing-base);
+  cursor: pointer;
+  transition: background var(--ig-transition-fast);
+}
+
+.recommended-action:active { background: var(--ig-surface-highlight); }
+
+.priority-badge {
+  font-size: var(--ig-font-size-xs);
+  padding: 2px 6px;
+  border-radius: var(--ig-radius-full);
+  font-weight: 600;
+}
+
+.priority-badge--high {
+  background: rgba(237, 73, 86, 0.15);
+  color: var(--ig-error);
+}
+
+.priority-badge--medium {
+  background: rgba(246, 184, 0, 0.15);
+  color: var(--ig-warning);
+}
+
+/* Bottom Sheet */
+.sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  animation: fadeIn 0.25s ease;
+}
+
+.bottom-sheet {
+  position: relative;
+  width: var(--phone-width);
+  max-height: 85vh;
+  background: var(--ig-surface-elevated);
+  border-radius: var(--ig-radius-lg) var(--ig-radius-lg) 0 0;
+  box-shadow: var(--ig-elevation-3);
+  animation: sheetSlideUp 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes sheetSlideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.sheet-handle {
+  width: 36px;
+  height: 4px;
+  background: var(--ig-border);
+  border-radius: var(--ig-radius-full);
+  margin: var(--ig-spacing-sm) auto;
+  flex-shrink: 0;
+}
+
+.sheet-content {
+  padding: var(--ig-spacing-base) var(--ig-spacing-base) var(--ig-spacing-2xl);
+  overflow-y: auto;
+}
+
+.sheet-title {
+  font-size: var(--ig-font-size-lg);
+  font-weight: 700;
+  margin-bottom: var(--ig-spacing-sm);
+}
+
+.sheet-desc {
+  font-size: var(--ig-font-size-base);
+  color: var(--ig-text-secondary);
+  line-height: 1.5;
+  margin-bottom: var(--ig-spacing-xl);
+}
+
+/* Dialog */
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  animation: fadeIn 0.2s ease;
+}
+
+.dialog {
+  position: relative;
+  width: 300px;
+  background: var(--ig-surface-elevated);
+  border-radius: var(--ig-radius-lg);
+  padding: var(--ig-spacing-xl) var(--ig-spacing-base) var(--ig-spacing-base);
+  box-shadow: var(--ig-elevation-3);
+  animation: dialogPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-align: center;
+}
+
+@keyframes dialogPop {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.dialog-title {
+  font-size: var(--ig-font-size-lg);
+  font-weight: 700;
+  margin-bottom: var(--ig-spacing-sm);
+}
+
+.dialog-message {
+  font-size: var(--ig-font-size-base);
+  color: var(--ig-text-secondary);
+  line-height: 1.5;
+  margin-bottom: var(--ig-spacing-xl);
+}
+
+.dialog-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ig-spacing-sm);
+}
+
+/* Toast */
+.toast-container {
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ig-spacing-sm);
+  pointer-events: none;
+  width: calc(var(--phone-width) - 32px);
+}
+
+.toast {
+  background: var(--ig-surface-elevated);
+  border: 0.5px solid var(--ig-border);
+  border-radius: var(--ig-radius-md);
+  padding: var(--ig-spacing-md) var(--ig-spacing-base);
+  font-size: var(--ig-font-size-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--ig-spacing-sm);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  animation: toastIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: auto;
+}
+
+.toast--exit {
+  animation: toastOut 0.25s ease forwards;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(-12px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toastOut {
+  to { opacity: 0; transform: translateY(-8px) scale(0.95); }
+}
+
+/* Offline Banner */
+.offline-banner {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--phone-width);
+  background: var(--ig-surface-elevated);
+  border-bottom: 0.5px solid var(--ig-border);
+  padding: var(--ig-spacing-sm) var(--ig-spacing-base);
+  display: flex;
+  align-items: center;
+  gap: var(--ig-spacing-sm);
+  font-size: var(--ig-font-size-sm);
+  color: var(--ig-warning);
+  z-index: 500;
+  animation: slideDown 0.3s ease;
+}
+
+.offline-banner[hidden] {
+  display: none !important;
+}
+
+@keyframes slideDown {
+  from { transform: translateX(-50%) translateY(-100%); }
+  to { transform: translateX(-50%) translateY(0); }
+}
+
+/* Sticky Footer */
+.sticky-footer {
+  position: sticky;
+  bottom: 0;
+  padding: var(--ig-spacing-base);
+  background: var(--ig-background);
+  border-top: 0.5px solid var(--ig-border-light);
+}
+
+/* Loading Spinner */
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--ig-border);
+  border-top-color: var(--ig-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Data Usage */
+.data-usage-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ig-spacing-md) var(--ig-spacing-base);
+  border-bottom: 0.5px solid var(--ig-border-light);
+}
+
+.data-usage-label {
+  font-size: var(--ig-font-size-base);
+}
+
+.data-usage-meta {
+  text-align: right;
+}
+
+.data-usage-size {
+  font-size: var(--ig-font-size-base);
+  font-weight: 500;
+}
+
+.data-usage-count {
+  font-size: var(--ig-font-size-xs);
+  color: var(--ig-text-tertiary);
+}
+
+/* Policy Update */
+.policy-item {
+  padding: var(--ig-spacing-base);
+  border-bottom: 0.5px solid var(--ig-border-light);
+}
+
+.policy-badge {
+  display: inline-block;
+  font-size: var(--ig-font-size-xs);
+  padding: 2px 6px;
+  border-radius: var(--ig-radius-full);
+  background: var(--ig-primary);
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: var(--ig-spacing-xs);
+}
+
+/* Screen reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--ig-primary);
+  outline-offset: 2px;
+}
+
+/* Scrollbar */
+.screen::-webkit-scrollbar { width: 0; }
+
+/* Padding bottom for screens with sticky footer */
+.screen-content {
+  padding-bottom: var(--ig-spacing-base);
+}
+
+.screen-content--footer {
+  padding-bottom: 80px;
+}
+
+</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app" class="app" role="application" aria-label="Instagram Project Clarity Prototype">
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+
+    <!-- Offline Banner -->
+    <div id="offline-banner" class="offline-banner" hidden role="alert">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+      <span>You're offline. Some features are unavailable.</span>
+    </div>
+
+    <!-- Phone Frame -->
+    <div class="phone-frame">
+      <div class="status-bar" aria-hidden="true">
+        <span class="status-time">9:41</span>
+        <div class="status-icons">
+          <svg width="16" height="12" viewBox="0 0 16 12"><path d="M1 4.5C1 3.67 1.67 3 2.5 3h11c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5h-11C1.67 11 1 10.33 1 9.5v-5z" fill="currentColor"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2C5.24 2 2.77 3.11 1 5l1.5 1.5C4.13 5.17 6 4.5 8 4.5s3.87.67 5.5 2L15 5c-1.77-1.89-4.24-3-7-3z" fill="currentColor"/></svg>
+          <svg width="24" height="12" viewBox="0 0 24 12"><rect x="1" y="1" width="20" height="10" rx="2" stroke="currentColor" fill="none" stroke-width="1"/><rect x="22" y="4" width="1.5" height="4" rx="0.5" fill="currentColor"/><rect x="2.5" y="2.5" width="14" height="7" rx="1" fill="currentColor"/></svg>
+        </div>
+      </div>
+
+      <main id="screen-container" class="screen-container" tabindex="-1"></main>
+    </div>
+
+    <!-- Bottom Sheet Overlay -->
+    <div id="sheet-overlay" class="sheet-overlay" hidden>
+      <div class="sheet-backdrop" id="sheet-backdrop"></div>
+      <div id="bottom-sheet" class="bottom-sheet" role="dialog" aria-modal="true">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div id="sheet-content" class="sheet-content"></div>
+      </div>
+    </div>
+
+    <!-- Dialog Overlay -->
+    <div id="dialog-overlay" class="dialog-overlay" hidden>
+      <div class="dialog-backdrop" id="dialog-backdrop"></div>
+      <div id="dialog" class="dialog" role="alertdialog" aria-modal="true">
+        <div id="dialog-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+/* Project Clarity — Data & Configuration */
+
+const PERMISSION_CATEGORIES = [
+  {
+    id: 'personalization',
+    name: 'Personalization',
+    icon: 'sparkle',
+    permissions: [
+      {
+        id: 'feed_personalization',
+        name: 'Feed Personalization',
+        purpose: 'Customize your feed based on your interests',
+        whyNeeded: 'Helps show you content you care about from accounts you follow and discover new creators.',
+        status: true,
+        required: false,
+        learnMore: 'We use your activity, follows, and interactions to rank posts in your feed. You can still see all posts chronologically when this is off.'
+      },
+      {
+        id: 'content_recommendations',
+        name: 'Content Recommendations',
+        purpose: 'Suggest Reels, posts, and accounts you may like',
+        whyNeeded: 'Powers Explore, Suggested Posts, and account recommendations across Instagram.',
+        status: true,
+        required: false,
+        learnMore: 'Recommendations are based on accounts you follow, posts you engage with, and topics you search for.'
+      }
+    ]
+  },
+  {
+    id: 'advertising',
+    name: 'Advertising',
+    icon: 'megaphone',
+    permissions: [
+      {
+        id: 'ads_personalization',
+        name: 'Ads Personalization',
+        purpose: 'Show ads based on your activity on and off Instagram',
+        whyNeeded: 'Allows advertisers to reach people similar to their existing customers and show more relevant ads.',
+        status: false,
+        required: false,
+        learnMore: 'When disabled, you will still see ads, but they may be less relevant to your interests. Advertisers cannot target you based on your Instagram activity.'
+      },
+      {
+        id: 'off_platform_activity',
+        name: 'Off-Platform Activity',
+        purpose: 'Use activity from partner apps and websites for ads',
+        whyNeeded: 'Helps businesses measure ad performance and show you products you viewed on other sites.',
+        status: false,
+        required: false,
+        learnMore: 'This includes data from websites and apps that use Meta technologies like the Meta Pixel.'
+      }
+    ]
+  },
+  {
+    id: 'location',
+    name: 'Location',
+    icon: 'location',
+    permissions: [
+      {
+        id: 'precise_location',
+        name: 'Precise Location',
+        purpose: 'Access your device location for nearby features',
+        whyNeeded: 'Enables location tags, nearby place suggestions, and location-based content in Stories.',
+        status: true,
+        required: false,
+        learnMore: 'Location is only accessed when you use location features. We do not track your location in the background.'
+      },
+      {
+        id: 'location_history',
+        name: 'Location History',
+        purpose: 'Save places you visit for personalized features',
+        whyNeeded: 'Powers location-based recommendations and helps you rediscover places you have been.',
+        status: false,
+        required: false,
+        learnMore: 'Location history is stored on your device and can be deleted at any time.'
+      }
+    ]
+  },
+  {
+    id: 'contacts',
+    name: 'Contacts',
+    icon: 'contacts',
+    permissions: [
+      {
+        id: 'contact_sync',
+        name: 'Contact Sync',
+        purpose: 'Find friends from your phone contacts',
+        whyNeeded: 'Helps you connect with people you know who are already on Instagram.',
+        status: true,
+        required: false,
+        learnMore: 'Contacts are hashed and matched securely. We do not store your full contact list on our servers.'
+      }
+    ]
+  },
+  {
+    id: 'camera',
+    name: 'Camera',
+    icon: 'camera',
+    permissions: [
+      {
+        id: 'camera_access',
+        name: 'Camera Access',
+        purpose: 'Take photos and videos within Instagram',
+        whyNeeded: 'Required for Stories, Reels, and posting content directly from the app.',
+        status: true,
+        required: true,
+        learnMore: 'Camera access is only used when you open the camera within Instagram. You can revoke this in device settings.'
+      }
+    ]
+  },
+  {
+    id: 'microphone',
+    name: 'Microphone',
+    icon: 'microphone',
+    permissions: [
+      {
+        id: 'microphone_access',
+        name: 'Microphone Access',
+        purpose: 'Record audio for videos and voice messages',
+        whyNeeded: 'Enables Reels with sound, voice notes in DMs, and live broadcasts.',
+        status: true,
+        required: false,
+        learnMore: 'Microphone is only active when you are recording. We do not listen in the background.'
+      }
+    ]
+  },
+  {
+    id: 'photos',
+    name: 'Photos',
+    icon: 'photos',
+    permissions: [
+      {
+        id: 'photo_library',
+        name: 'Photo Library Access',
+        purpose: 'Access photos and videos from your device',
+        whyNeeded: 'Lets you share existing photos and videos in posts, Stories, and messages.',
+        status: true,
+        required: false,
+        learnMore: 'Instagram only accesses photos you select. We never scan your entire library.'
+      }
+    ]
+  },
+  {
+    id: 'analytics',
+    name: 'Analytics',
+    icon: 'chart',
+    permissions: [
+      {
+        id: 'usage_analytics',
+        name: 'Usage Analytics',
+        purpose: 'Help improve Instagram with usage data',
+        whyNeeded: 'Aggregated data helps us fix bugs, improve performance, and develop new features.',
+        status: true,
+        required: false,
+        learnMore: 'Data is anonymized and aggregated. It cannot be used to identify you personally.'
+      },
+      {
+        id: 'crash_reports',
+        name: 'Crash Reports',
+        purpose: 'Automatically send crash and error reports',
+        whyNeeded: 'Helps our engineering team identify and fix issues that affect your experience.',
+        status: true,
+        required: false,
+        learnMore: 'Reports may include device info and app state at the time of the crash, but not your personal content.'
+      }
+    ]
+  },
+  {
+    id: 'third_party',
+    name: 'Third-party Sharing',
+    icon: 'share',
+    permissions: [
+      {
+        id: 'third_party_apps',
+        name: 'Third-party App Data',
+        purpose: 'Share data with connected third-party apps',
+        whyNeeded: 'Powers integrations like cross-posting, shopping, and creator tools.',
+        status: false,
+        required: false,
+        learnMore: 'You control which apps have access. You can revoke access for any connected app at any time.'
+      },
+      {
+        id: 'data_portability',
+        name: 'Data Portability',
+        purpose: 'Allow data transfer to authorized services',
+        whyNeeded: 'Required under DPDP Act to let you move your data to other platforms if you choose.',
+        status: true,
+        required: false,
+        learnMore: 'Data transfers are encrypted and logged. You will receive a receipt for every transfer.'
+      }
+    ]
+  }
+];
+
+const CONSENT_HISTORY = [
+  {
+    id: 'h1',
+    date: 'Today',
+    timestamp: '2026-07-03T09:15:00+05:30',
+    title: 'Ads Personalization Disabled',
+    description: 'You withdrew consent for personalized advertising based on your Instagram activity.',
+    type: 'withdrawn',
+    details: {
+      permission: 'Ads Personalization',
+      previousStatus: 'Granted',
+      newStatus: 'Withdrawn',
+      reason: 'User-initiated change via Clarity Hub',
+      policyVersion: '2026.06.1'
+    }
+  },
+  {
+    id: 'h2',
+    date: 'Yesterday',
+    timestamp: '2026-07-02T14:30:00+05:30',
+    title: 'Location Enabled',
+    description: 'You granted consent for precise location access when using location features.',
+    type: 'granted',
+    details: {
+      permission: 'Precise Location',
+      previousStatus: 'Withdrawn',
+      newStatus: 'Granted',
+      reason: 'User-initiated change via Clarity Hub',
+      policyVersion: '2026.06.1'
+    }
+  },
+  {
+    id: 'h3',
+    date: '2 weeks ago',
+    timestamp: '2026-06-19T10:00:00+05:30',
+    title: 'Policy Updated',
+    description: 'Instagram updated its Privacy Policy to comply with the Digital Personal Data Protection Act, 2023.',
+    type: 'policy',
+    details: {
+      policyVersion: '2026.06.1',
+      previousVersion: '2026.04.2',
+      summary: 'Added explicit consent mechanisms, data retention timelines, and grievance redressal process for Indian users.',
+      effectiveDate: 'June 19, 2026'
+    }
+  },
+  {
+    id: 'h4',
+    date: '3 weeks ago',
+    timestamp: '2026-06-12T16:45:00+05:30',
+    title: 'Contact Sync Enabled',
+    description: 'You granted consent to sync contacts for friend discovery.',
+    type: 'granted',
+    details: {
+      permission: 'Contact Sync',
+      previousStatus: 'Withdrawn',
+      newStatus: 'Granted',
+      reason: 'User-initiated change during onboarding',
+      policyVersion: '2026.04.2'
+    }
+  },
+  {
+    id: 'h5',
+    date: '1 month ago',
+    timestamp: '2026-06-03T11:20:00+05:30',
+    title: 'Project Clarity Activated',
+    description: 'You reviewed and accepted the updated privacy consent framework for Instagram India.',
+    type: 'policy',
+    details: {
+      policyVersion: '2026.04.2',
+      summary: 'Initial consent collection under DPDP Act compliance framework.',
+      effectiveDate: 'June 3, 2026'
+    }
+  }
+];
+
+const POLICY_UPDATES = [
+  {
+    id: 'pu1',
+    title: 'DPDP Act Compliance Update',
+    date: 'June 19, 2026',
+    version: '2026.06.1',
+    summary: 'Updated consent mechanisms, data retention policies, and grievance process for Indian users.',
+    isNew: true
+  },
+  {
+    id: 'pu2',
+    title: 'Project Clarity Launch',
+    date: 'June 3, 2026',
+    version: '2026.04.2',
+    summary: 'Introduced Privacy Health Score, consent management hub, and digital consent receipts.',
+    isNew: false
+  },
+  {
+    id: 'pu3',
+    title: 'Third-party Data Sharing',
+    date: 'April 15, 2026',
+    version: '2026.04.1',
+    summary: 'Clarified data sharing practices with connected third-party applications.',
+    isNew: false
+  }
+];
+
+const RECOMMENDED_ACTIONS = [
+  {
+    id: 'ra1',
+    title: 'Review ad personalization settings',
+    description: 'You recently disabled ads personalization. Review the impact on your experience.',
+    priority: 'high',
+    action: 'manage-consent',
+    category: 'advertising'
+  },
+  {
+    id: 'ra2',
+    title: 'Enable two-factor authentication',
+    description: 'Add an extra layer of security to protect your account.',
+    priority: 'medium',
+    action: 'external'
+  },
+  {
+    id: 'ra3',
+    title: 'Review connected apps',
+    description: '2 third-party apps have access to your data. Review permissions.',
+    priority: 'medium',
+    action: 'manage-consent',
+    category: 'third_party'
+  }
+];
+
+const DATA_USAGE_SUMMARY = [
+  { label: 'Profile & Account', size: '2.4 MB', items: 1 },
+  { label: 'Posts & Stories', size: '1.2 GB', items: 847 },
+  { label: 'Messages', size: '340 MB', items: 12400 },
+  { label: 'Activity & Interactions', size: '18 MB', items: 45200 },
+  { label: 'Ad Preferences', size: '120 KB', items: 34 },
+  { label: 'Consent Records', size: '48 KB', items: 12 }
+];
+
+const PRIVACY_FAQ = [
+  {
+    q: 'What is Project Clarity?',
+    a: 'Project Clarity is Instagram\'s privacy and consent management experience designed for compliance with India\'s Digital Personal Data Protection Act (DPDP). It gives you clear control over how your data is used.'
+  },
+  {
+    q: 'How is my Privacy Health Score calculated?',
+    a: 'Your score reflects how well your privacy settings align with your preferences. Granting only the permissions you need and regularly reviewing settings increases your score.'
+  },
+  {
+    q: 'Can I withdraw consent at any time?',
+    a: 'Yes. Under the DPDP Act, withdrawing consent must be as easy as granting it. You can change any optional permission instantly from the Clarity Hub.'
+  },
+  {
+    q: 'What is a consent receipt?',
+    a: 'A digital record of every consent change you make, including timestamp, permissions changed, and policy version. You can download receipts for your records.'
+  },
+  {
+    q: 'How long is my data retained?',
+    a: 'Data retention varies by type. Account data is kept while your account is active. Activity logs are retained for 90 days. You can request deletion at any time.'
+  }
+];
+
+const CONSENT_VERSION = '2026.06.1';
+const POLICY_VERSION = '2026.06.1';
+
+</script>
+  <script>
+/* Project Clarity — Application Logic */
+
+const App = {
+  state: {
+    currentScreen: 'home',
+    previousScreen: null,
+    privacyScore: 72,
+    previousScore: 72,
+    permissions: JSON.parse(JSON.stringify(PERMISSION_CATEGORIES)),
+    pendingChanges: [],
+    consentHistory: [...CONSENT_HISTORY],
+    lastReceipt: null,
+    expandedCategories: new Set(),
+    expandedPermissions: new Set(),
+    expandedTimeline: new Set(),
+    expandedFaq: new Set(),
+    isOffline: false,
+    downloadProgress: 0,
+    deleteStep: 0,
+    bannerDismissed: false,
+    scoreAnimated: false
+  },
+
+  screens: {},
+
+  init() {
+    this.registerScreens();
+    this.bindGlobalEvents();
+    this.syncOfflineState();
+    this.navigate('home');
+    this.updateScore();
+  },
+
+  syncOfflineState() {
+    const banner = document.getElementById('offline-banner');
+    const offline = !navigator.onLine;
+    this.state.isOffline = offline;
+    if (banner) banner.hidden = !offline;
+  },
+
+  registerScreens() {
+    this.screens = {
+      home: () => this.renderHome(),
+      hub: () => this.renderHub(),
+      'privacy-score': () => this.renderPrivacyScore(),
+      'manage-consent': () => this.renderManageConsent(),
+      'review-changes': () => this.renderReviewChanges(),
+      success: () => this.renderSuccess(),
+      receipt: () => this.renderReceipt(),
+      'consent-history': () => this.renderConsentHistory(),
+      'download-data': () => this.renderDownloadData(),
+      'delete-data': () => this.renderDeleteData(),
+      faq: () => this.renderFaq(),
+      'data-usage': () => this.renderDataUsage(),
+      'policy-updates': () => this.renderPolicyUpdates(),
+      'error-save': () => this.renderErrorSave(),
+      'error-conflict': () => this.renderErrorConflict(),
+      'empty-history': () => this.renderEmptyHistory()
+    };
+  },
+
+  bindGlobalEvents() {
+    document.getElementById('sheet-backdrop')?.addEventListener('click', () => this.closeSheet());
+    document.getElementById('dialog-backdrop')?.addEventListener('click', () => this.closeDialog());
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        this.closeSheet();
+        this.closeDialog();
+      }
+    });
+
+    window.addEventListener('online', () => {
+      this.state.isOffline = false;
+      document.getElementById('offline-banner').hidden = true;
+      this.showToast('Back online', 'success');
+    });
+
+    window.addEventListener('offline', () => {
+      this.state.isOffline = true;
+      document.getElementById('offline-banner').hidden = false;
+    });
+  },
+
+  navigate(screen, options = {}) {
+    const container = document.getElementById('screen-container');
+    const prev = container.querySelector('.screen.active');
+
+    if (prev) {
+      prev.classList.remove('active');
+      prev.classList.add(options.back ? 'exit-right' : 'exit-left');
+      setTimeout(() => prev.remove(), 250);
+    }
+
+    this.state.previousScreen = this.state.currentScreen;
+    this.state.currentScreen = screen;
+
+    const el = document.createElement('div');
+    el.className = 'screen';
+    el.id = `screen-${screen}`;
+    el.innerHTML = this.screens[screen]?.() || '<p>Screen not found</p>';
+    container.appendChild(el);
+
+    requestAnimationFrame(() => {
+      el.classList.add('active');
+      this.bindScreenEvents(screen);
+      if (screen === 'privacy-score' || screen === 'hub') {
+        setTimeout(() => this.animateScore(), 300);
+      }
+      if (screen === 'download-data') {
+        this.simulateDownload();
+      }
+    });
+
+    container.focus();
+  },
+
+  goBack() {
+    const backMap = {
+      hub: 'home',
+      'privacy-score': 'hub',
+      'manage-consent': 'hub',
+      'review-changes': 'manage-consent',
+      success: 'hub',
+      receipt: 'success',
+      'consent-history': 'hub',
+      'download-data': 'hub',
+      'delete-data': 'hub',
+      faq: 'hub',
+      'data-usage': 'hub',
+      'policy-updates': 'hub',
+      'error-save': 'review-changes',
+      'error-conflict': 'review-changes',
+      'empty-history': 'hub'
+    };
+    this.navigate(backMap[this.state.currentScreen] || 'home', { back: true });
+  },
+
+  bindScreenEvents(screen) {
+    const el = document.getElementById(`screen-${screen}`);
+    if (!el) return;
+
+    el.querySelectorAll('[data-action]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const action = btn.dataset.action;
+        const param = btn.dataset.param;
+        this.handleAction(action, param, btn);
+      });
+    });
+
+    el.querySelectorAll('.toggle input:not([disabled])').forEach(toggle => {
+      toggle.addEventListener('change', (e) => {
+        this.handleToggleChange(e.target);
+      });
+    });
+
+    el.querySelectorAll('[data-expand]').forEach(item => {
+      item.addEventListener('click', (e) => {
+        if (e.target.closest('.toggle') || e.target.closest('.learn-more-btn')) return;
+        const id = item.dataset.expand;
+        const type = item.dataset.expandType || 'category';
+        this.toggleExpand(type, id, item);
+      });
+    });
+
+    el.querySelectorAll('.learn-more-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const row = btn.closest('.permission-row');
+        row?.classList.toggle('expanded');
+        btn.textContent = row?.classList.contains('expanded') ? 'Show less' : 'Learn more';
+      });
+    });
+  },
+
+  handleAction(action, param) {
+    const actions = {
+      'open-hub': () => this.navigate('hub'),
+      'open-score': () => this.navigate('privacy-score'),
+      'open-consent': () => this.navigate('manage-consent'),
+      'open-history': () => this.navigate('consent-history'),
+      'open-download': () => this.navigate('download-data'),
+      'open-delete': () => this.navigate('delete-data'),
+      'open-faq': () => this.navigate('faq'),
+      'open-data-usage': () => this.navigate('data-usage'),
+      'open-policy': () => this.navigate('policy-updates'),
+      'open-receipt': () => this.navigate('receipt'),
+      'review-changes': () => this.navigate('review-changes'),
+      'confirm-changes': () => this.confirmChanges(),
+      'return-home': () => this.navigate('home'),
+      'return-hub': () => this.navigate('hub'),
+      'go-back': () => this.goBack(),
+      'download-pdf': () => this.showToast('Receipt downloaded as PDF', 'success'),
+      'export-receipt': () => this.showToast('Receipt exported', 'success'),
+      'toggle-offline': () => this.toggleOffline(),
+      'simulate-error': () => this.navigate('error-save'),
+      'simulate-conflict': () => this.navigate('error-conflict'),
+      'open-empty-history': () => this.navigate('empty-history'),
+      'retry-save': () => this.confirmChanges(),
+      'confirm-delete': () => this.startDeleteFlow(),
+      'expand-category': () => {
+        if (param) {
+          const cat = document.querySelector(`[data-expand="${param}"]`);
+          if (cat) this.toggleExpand('category', param, cat);
+        }
+      },
+      'scroll-to-category': () => {
+        this.navigate('manage-consent');
+        setTimeout(() => {
+          const cat = document.querySelector(`[data-expand="${param}"]`);
+          if (cat) {
+            cat.scrollIntoView({ behavior: 'smooth' });
+            if (!this.state.expandedCategories.has(param)) {
+              this.toggleExpand('category', param, cat);
+            }
+          }
+        }, 400);
+      }
+    };
+    actions[action]?.();
+  },
+
+  toggleExpand(type, id, el) {
+    if (type === 'category') {
+      this.state.expandedCategories.has(id)
+        ? this.state.expandedCategories.delete(id)
+        : this.state.expandedCategories.add(id);
+      el.classList.toggle('expanded');
+      const chevron = el.querySelector('.chevron');
+      if (chevron) chevron.style.transform = el.classList.contains('expanded') ? 'rotate(90deg)' : '';
+    } else if (type === 'timeline') {
+      this.state.expandedTimeline.has(id)
+        ? this.state.expandedTimeline.delete(id)
+        : this.state.expandedTimeline.add(id);
+      el.classList.toggle('expanded');
+    } else if (type === 'faq') {
+      this.state.expandedFaq.has(id)
+        ? this.state.expandedFaq.delete(id)
+        : this.state.expandedFaq.add(id);
+      el.classList.toggle('expanded');
+    }
+  },
+
+  handleToggleChange(toggle) {
+    const permId = toggle.dataset.permissionId;
+    const catId = toggle.dataset.categoryId;
+    const category = this.state.permissions.find(c => c.id === catId);
+    const permission = category?.permissions.find(p => p.id === permId);
+    if (!permission) return;
+
+    const oldStatus = permission.status;
+    const newStatus = toggle.checked;
+    permission.status = newStatus;
+
+    const existing = this.state.pendingChanges.findIndex(c => c.permissionId === permId);
+    if (existing >= 0) {
+      if (this.getOriginalStatus(permId) === newStatus) {
+        this.state.pendingChanges.splice(existing, 1);
+      } else {
+        this.state.pendingChanges[existing].newStatus = newStatus;
+      }
+    } else if (this.getOriginalStatus(permId) !== newStatus) {
+      this.state.pendingChanges.push({
+        permissionId: permId,
+        categoryId: catId,
+        name: permission.name,
+        purpose: permission.purpose,
+        whyNeeded: permission.whyNeeded,
+        oldStatus,
+        newStatus
+      });
+    }
+
+    this.updatePendingUI();
+    this.updateScore();
+  },
+
+  getOriginalStatus(permId) {
+    for (const cat of PERMISSION_CATEGORIES) {
+      const perm = cat.permissions.find(p => p.id === permId);
+      if (perm) return perm.status;
+    }
+    return false;
+  },
+
+  updatePendingUI() {
+    const count = this.state.pendingChanges.length;
+    const reviewBtn = document.getElementById('review-btn');
+    const badge = document.getElementById('pending-badge');
+    if (reviewBtn) {
+      reviewBtn.disabled = count === 0;
+      reviewBtn.textContent = count > 0 ? `Review ${count} Change${count > 1 ? 's' : ''}` : 'No Changes';
+    }
+    if (badge) {
+      badge.textContent = count;
+      badge.hidden = count === 0;
+    }
+  },
+
+  updateScore() {
+    let score = 60;
+    let totalOptional = 0;
+    let grantedOptional = 0;
+
+    this.state.permissions.forEach(cat => {
+      cat.permissions.forEach(perm => {
+        if (!perm.required) {
+          totalOptional++;
+          if (!perm.status) grantedOptional++;
+        }
+      });
+    });
+
+    const clarityBonus = Math.round((grantedOptional / totalOptional) * 15);
+    const reviewBonus = this.state.consentHistory.length > 3 ? 5 : 0;
+    const changePenalty = this.state.pendingChanges.length * 0;
+
+    score = 60 + clarityBonus + reviewBonus - changePenalty;
+    score = Math.min(100, Math.max(0, score));
+
+    if (this.state.pendingChanges.length > 0) {
+      const positiveChanges = this.state.pendingChanges.filter(c => !c.newStatus).length;
+      score += positiveChanges * 2;
+    }
+
+    this.state.previousScore = this.state.privacyScore;
+    this.state.privacyScore = Math.round(score);
+  },
+
+  animateScore() {
+    const rings = document.querySelectorAll('.score-ring-fill');
+    rings.forEach(ring => {
+      const score = this.state.privacyScore;
+      const circumference = 2 * Math.PI * 70;
+      const offset = circumference - (score / 100) * circumference;
+      ring.style.strokeDasharray = circumference;
+      ring.style.strokeDashoffset = circumference;
+      requestAnimationFrame(() => {
+        ring.style.strokeDashoffset = offset;
+      });
+    });
+
+    const numbers = document.querySelectorAll('[data-score-value]');
+    numbers.forEach(el => {
+      const target = this.state.privacyScore;
+      let current = 0;
+      const duration = 1200;
+      const start = performance.now();
+      const animate = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        current = Math.round(eased * target);
+        el.textContent = current;
+        if (progress < 1) requestAnimationFrame(animate);
+      };
+      requestAnimationFrame(animate);
+    });
+  },
+
+  confirmChanges() {
+    if (this.state.isOffline) {
+      this.showToast('Unable to save while offline', 'error');
+      return;
+    }
+
+    const btn = document.querySelector('[data-action="confirm-changes"]');
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Saving...';
+    }
+
+    setTimeout(() => {
+      const receipt = {
+        id: `CR-${Date.now().toString(36).toUpperCase()}`,
+        timestamp: new Date().toISOString(),
+        version: CONSENT_VERSION,
+        policyVersion: POLICY_VERSION,
+        granted: this.state.pendingChanges.filter(c => c.newStatus).map(c => c.name),
+        withdrawn: this.state.pendingChanges.filter(c => !c.newStatus).map(c => c.name),
+        changes: [...this.state.pendingChanges]
+      };
+
+      this.state.lastReceipt = receipt;
+
+      this.state.pendingChanges.forEach(change => {
+        this.state.consentHistory.unshift({
+          id: `h-${Date.now()}`,
+          date: 'Just now',
+          timestamp: receipt.timestamp,
+          title: `${change.name} ${change.newStatus ? 'Enabled' : 'Disabled'}`,
+          description: `You ${change.newStatus ? 'granted' : 'withdrew'} consent for ${change.name.toLowerCase()}.`,
+          type: change.newStatus ? 'granted' : 'withdrawn',
+          details: {
+            permission: change.name,
+            previousStatus: change.oldStatus ? 'Granted' : 'Withdrawn',
+            newStatus: change.newStatus ? 'Granted' : 'Withdrawn',
+            reason: 'User-initiated change via Clarity Hub',
+            policyVersion: POLICY_VERSION
+          }
+        });
+      });
+
+      PERMISSION_CATEGORIES.forEach((origCat, ci) => {
+        origCat.permissions.forEach((origPerm, pi) => {
+          this.state.permissions[ci].permissions[pi].status = origPerm.status;
+        });
+      });
+
+      this.state.pendingChanges.forEach(change => {
+        const cat = this.state.permissions.find(c => c.id === change.categoryId);
+        const perm = cat?.permissions.find(p => p.id === change.permissionId);
+        if (perm) perm.status = change.newStatus;
+
+        const origCat = PERMISSION_CATEGORIES.find(c => c.id === change.categoryId);
+        const origPerm = origCat?.permissions.find(p => p.id === change.permissionId);
+        if (origPerm) origPerm.status = change.newStatus;
+      });
+
+      this.state.pendingChanges = [];
+      this.updateScore();
+      this.navigate('success');
+    }, 1800);
+  },
+
+  simulateDownload() {
+    this.state.downloadProgress = 0;
+    const interval = setInterval(() => {
+      this.state.downloadProgress += Math.random() * 8 + 2;
+      const bar = document.querySelector('.download-progress-fill');
+      const percent = document.querySelector('[data-download-percent]');
+      if (this.state.downloadProgress >= 100) {
+        this.state.downloadProgress = 100;
+        clearInterval(interval);
+        if (bar) bar.style.width = '100%';
+        if (percent) percent.textContent = '100%';
+        setTimeout(() => this.showToast('Archive sent to your email', 'success'), 500);
+        return;
+      }
+      if (bar) bar.style.width = `${this.state.downloadProgress}%`;
+      if (percent) percent.textContent = `${Math.round(this.state.downloadProgress)}%`;
+    }, 400);
+  },
+
+  startDeleteFlow() {
+    this.showDialog({
+      title: 'Delete your data?',
+      message: 'This will permanently delete all your Instagram data. You have 30 days to recover your account before deletion is final.',
+      confirmText: 'Delete My Data',
+      confirmClass: 'btn--danger',
+      onConfirm: () => {
+        this.closeDialog();
+        this.state.deleteStep = 1;
+        this.navigate('delete-data');
+        setTimeout(() => {
+          this.state.deleteStep = 2;
+          const el = document.getElementById('screen-delete-data');
+          if (el) {
+            el.innerHTML = this.renderDeleteProcessing();
+            this.bindScreenEvents('delete-data');
+          }
+          setTimeout(() => {
+            this.state.deleteStep = 3;
+            if (el) {
+              el.innerHTML = this.renderDeleteComplete();
+              this.bindScreenEvents('delete-data');
+            }
+          }, 3000);
+        }, 2000);
+      }
+    });
+  },
+
+  toggleOffline() {
+    this.state.isOffline = !this.state.isOffline;
+    document.getElementById('offline-banner').hidden = !this.state.isOffline;
+    this.showToast(this.state.isOffline ? 'Simulating offline mode' : 'Back online', this.state.isOffline ? 'warning' : 'success');
+  },
+
+  showToast(message, type = 'info') {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.setAttribute('role', 'alert');
+    const icons = { success: '✓', error: '✕', warning: '⚠', info: 'ℹ' };
+    toast.innerHTML = `<span>${icons[type] || ''}</span><span>${message}</span>`;
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.classList.add('toast--exit');
+      setTimeout(() => toast.remove(), 250);
+    }, 3000);
+  },
+
+  showSheet(title, content) {
+    document.getElementById('sheet-content').innerHTML = `
+      <h2 class="sheet-title">${title}</h2>
+      <div class="sheet-desc">${content}</div>
+      <button class="btn btn--primary btn--full" data-action="close-sheet">Got it</button>
+    `;
+    document.getElementById('sheet-overlay').hidden = false;
+    document.getElementById('sheet-content').querySelector('[data-action="close-sheet"]')
+      ?.addEventListener('click', () => this.closeSheet());
+  },
+
+  closeSheet() {
+    document.getElementById('sheet-overlay').hidden = true;
+  },
+
+  showDialog({ title, message, confirmText = 'OK', cancelText = 'Cancel', confirmClass = 'btn--primary', onConfirm }) {
+    document.getElementById('dialog-content').innerHTML = `
+      <h2 class="dialog-title">${title}</h2>
+      <p class="dialog-message">${message}</p>
+      <div class="dialog-actions">
+        <button class="btn ${confirmClass} btn--full" id="dialog-confirm">${confirmText}</button>
+        <button class="btn btn--ghost btn--full" id="dialog-cancel">${cancelText}</button>
+      </div>
+    `;
+    document.getElementById('dialog-overlay').hidden = false;
+    document.getElementById('dialog-confirm')?.addEventListener('click', onConfirm);
+    document.getElementById('dialog-cancel')?.addEventListener('click', () => this.closeDialog());
+  },
+
+  closeDialog() {
+    document.getElementById('dialog-overlay').hidden = true;
+  },
+
+  icon(name) {
+    const icons = {
+      shield: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+      chevron: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chevron"><path d="M9 18l6-6-6-6"/></svg>',
+      back: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>',
+      home: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>',
+      search: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>',
+      add: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>',
+      reels: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>',
+      heart: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>',
+      profile: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+      check: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>',
+      download: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>',
+      trash: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>',
+      history: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+      settings: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>',
+      sparkle: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>',
+      megaphone: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-5v12l-18-5v-2z"/><path d="M11.6 16.8a3 3 0 11-5.8-1.6"/></svg>',
+      location: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+      contacts: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>',
+      camera: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+      microphone: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg>',
+      photos: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>',
+      chart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>',
+      share: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>',
+      lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>',
+      arrow: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>',
+      alert: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>',
+      wifi: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>',
+      send: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
+      heartOutline: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>',
+      more: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
+      verified: '<svg width="14" height="14" viewBox="0 0 24 24" fill="#0095F6"><path d="M12 2l2.4 1.3 2.7-.3 1.3 2.4 2.4 1.3-.3 2.7 1.3 2.4-1.3 2.4.3 2.7-2.4 1.3-1.3 2.4-2.7-.3L12 22l-2.4-1.3-2.7.3-1.3-2.4-2.4-1.3.3-2.7L2.2 12l1.3-2.4-.3-2.7 2.4-1.3L6.9 3.2l2.7.3z"/><path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      plusCircle: '<svg width="14" height="14" viewBox="0 0 24 24" fill="#0095F6" stroke="#000" stroke-width="1.5"><circle cx="12" cy="12" r="11"/><path d="M12 8v8M8 12h8" stroke="#fff" stroke-width="2"/></svg>'
+    };
+    return icons[name] || '';
+  },
+
+  scoreRing(score) {
+    const circumference = 2 * Math.PI * 70;
+    const offset = circumference - (score / 100) * circumference;
+    return `
+      <div class="score-ring" role="img" aria-label="Privacy Health Score: ${score} out of 100">
+        <svg width="160" height="160" viewBox="0 0 160 160">
+          <circle class="score-ring-bg" cx="80" cy="80" r="70"/>
+          <circle class="score-ring-fill" cx="80" cy="80" r="70"
+            style="stroke-dasharray: ${circumference}; stroke-dashoffset: ${circumference}"/>
+        </svg>
+        <div class="score-ring-value">
+          <span class="score-number" data-score-value>${score}</span>
+          <span class="score-max">/ 100</span>
+        </div>
+      </div>
+    `;
+  },
+
+  navBar(title, options = {}) {
+    return `
+      <nav class="nav-bar" role="navigation">
+        <button class="nav-btn" data-action="${options.backAction || 'go-back'}" aria-label="Go back">
+          ${options.showBack !== false ? this.icon('back') : ''}
+        </button>
+        <h1 class="nav-bar-title">${title}</h1>
+        <button class="nav-btn nav-btn--primary" data-action="${options.rightAction || ''}" aria-label="${options.rightLabel || ''}">
+          ${options.rightLabel || ''}
+        </button>
+      </nav>
+    `;
+  },
+
+  tabBar() {
+    return `
+      <nav class="tab-bar" role="navigation" aria-label="Main navigation">
+        <button class="tab-item" aria-label="Home" data-action="return-home">${this.icon('home')}</button>
+        <button class="tab-item" aria-label="Search">${this.icon('search')}</button>
+        <button class="tab-item" aria-label="Create">${this.icon('add')}</button>
+        <button class="tab-item" aria-label="Reels">${this.icon('reels')}</button>
+        <button class="tab-item" aria-label="Profile">${this.icon('profile')}</button>
+      </nav>
+    `;
+  },
+
+  /* ─── SCREEN RENDERERS ─── */
+
+  renderHome() {
+    const stories = [
+      { name: 'Your story', you: true },
+      { name: 'priya_k', seen: false },
+      { name: 'arjun.codes', seen: false },
+      { name: 'meta.design', seen: false },
+      { name: 'ananya_m', seen: true },
+      { name: 'rohit_tech', seen: true }
+    ];
+    return `
+      <div class="nav-bar ig-header">
+        <div class="ig-wordmark">Instagram</div>
+        <div class="ig-header-actions">
+          <button class="nav-btn" aria-label="Activity">${this.icon('heartOutline')}</button>
+          <button class="nav-btn" aria-label="Direct messages" style="position:relative;">
+            ${this.icon('send')}
+            <span class="dm-badge">3</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="screen-content">
+        <div class="stories-rail">
+          ${stories.map(s => `
+            <div class="story-item">
+              <div class="story-ring ${s.you ? 'story-ring--you' : s.seen ? 'story-ring--seen' : ''}">
+                <div class="story-avatar">${s.name.charAt(0).toUpperCase()}</div>
+                ${s.you ? `<div class="story-add">${this.icon('add')}</div>` : ''}
+              </div>
+              <span class="story-name">${s.name}</span>
+            </div>
+          `).join('')}
+        </div>
+
+        ${!this.state.bannerDismissed ? `
+        <div class="privacy-banner" data-action="open-hub" role="button" tabindex="0" aria-label="Privacy Center Available. Review your privacy settings.">
+          <div class="privacy-banner-icon">${this.icon('shield')}</div>
+          <div class="privacy-banner-content">
+            <div class="privacy-banner-title">Privacy Center Available</div>
+            <div class="privacy-banner-text">Review and manage your data permissions under India's DPDP Act. Withdrawing consent is just as easy as granting it.</div>
+            <div class="privacy-banner-cta">Open Clarity Hub ${this.icon('chevron')}</div>
+            <div class="trust-badge">${this.icon('lock')} DPDP Act Compliant</div>
+          </div>
+        </div>
+        ` : ''}
+
+        <div class="feed-post">
+          <div class="feed-header">
+            <div class="feed-avatar"><div class="feed-avatar-inner">M</div></div>
+            <div class="feed-header-info">
+              <span class="font-semibold text-base">meta.design ${this.icon('verified')}</span>
+              <span class="feed-meta">Bengaluru, India · 2h</span>
+            </div>
+            <button class="feed-more" aria-label="More options">${this.icon('more')}</button>
+          </div>
+          <div class="feed-image feed-image--art1" role="img" aria-label="Illustration: Project Clarity, Privacy by Design">
+            <svg viewBox="0 0 400 400" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="fg1bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0d2137"/>
+                  <stop offset="55%" stop-color="#111a2e"/>
+                  <stop offset="100%" stop-color="#0a0a0f"/>
+                </linearGradient>
+                <radialGradient id="fg1glow" cx="50%" cy="42%" r="55%">
+                  <stop offset="0%" stop-color="#0095F6" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#0095F6" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="fg1shield" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3fb0ff"/>
+                  <stop offset="100%" stop-color="#0072c4"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="400" fill="url(#fg1bg)"/>
+              <rect width="400" height="400" fill="url(#fg1glow)"/>
+              <g opacity="0.16" stroke="#4db3ff" stroke-width="1">
+                <circle cx="200" cy="180" r="90" fill="none"/>
+                <circle cx="200" cy="180" r="130" fill="none"/>
+                <circle cx="200" cy="180" r="170" fill="none"/>
+              </g>
+              <g opacity="0.5">
+                <circle cx="90" cy="90" r="2.5" fill="#4db3ff"/>
+                <circle cx="320" cy="70" r="2" fill="#4db3ff"/>
+                <circle cx="340" cy="260" r="2.5" fill="#4db3ff"/>
+                <circle cx="60" cy="300" r="2" fill="#4db3ff"/>
+                <circle cx="120" cy="330" r="1.8" fill="#4db3ff"/>
+                <circle cx="310" cy="330" r="2.2" fill="#4db3ff"/>
+              </g>
+              <g transform="translate(200,175)">
+                <path d="M0,-70 L58,-46 V6 C58,52 30,80 0,96 C-30,80 -58,52 -58,6 V-46 Z"
+                  fill="url(#fg1shield)" stroke="#8fd4ff" stroke-width="1.5" opacity="0.98"/>
+                <path d="M0,-70 L58,-46 V6 C58,52 30,80 0,96 C-30,80 -58,52 -58,6 V-46 Z"
+                  fill="none" stroke="#ffffff" stroke-opacity="0.15" stroke-width="10"/>
+                <circle cx="0" cy="-2" r="20" fill="none" stroke="#0a1a2e" stroke-width="6"/>
+                <rect x="-15" y="-6" width="30" height="26" rx="6" fill="#0a1a2e"/>
+                <path d="M-10,-6 v-10 a10,10 0 0 1 20,0 v10" fill="none" stroke="#0a1a2e" stroke-width="6"/>
+              </g>
+              <text x="200" y="345" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif"
+                font-size="20" font-weight="700" fill="#f5f5f5" letter-spacing="0.5">Project Clarity</text>
+              <text x="200" y="368" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif"
+                font-size="12.5" fill="#8fb8d9" letter-spacing="0.5">PRIVACY BY DESIGN</text>
+            </svg>
+          </div>
+          <div class="feed-actions">
+            <button aria-label="Like">${this.icon('heart')}</button>
+            <button aria-label="Comment"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button>
+            <button aria-label="Share"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg></button>
+            <button aria-label="Save" style="margin-left:auto;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></button>
+          </div>
+          <div class="feed-likes">Liked by <span class="font-semibold">ananya_m</span> and <span class="font-semibold">2,847 others</span></div>
+          <div class="feed-caption"><span class="font-semibold">meta.design</span> Building trust through transparency. Project Clarity puts you in control of your data. 🇮🇳 #DPDP #Privacy</div>
+          <div class="feed-comments-link">View all 132 comments</div>
+        </div>
+
+        <div class="feed-post">
+          <div class="feed-header">
+            <div class="feed-avatar"><div class="feed-avatar-inner">I</div></div>
+            <div class="feed-header-info">
+              <span class="font-semibold text-base">instagram ${this.icon('verified')}</span>
+              <span class="feed-meta">Sponsored · Privacy</span>
+            </div>
+            <button class="feed-more" aria-label="More options">${this.icon('more')}</button>
+          </div>
+          <div class="feed-image feed-image--art2" role="img" aria-label="Illustration: Instagram privacy matters">
+            <svg viewBox="0 0 400 400" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="fg2bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#833ab4"/>
+                  <stop offset="45%" stop-color="#fd1d1d"/>
+                  <stop offset="100%" stop-color="#fcb045"/>
+                </linearGradient>
+                <radialGradient id="fg2ring" cx="50%" cy="50%" r="50%">
+                  <stop offset="60%" stop-color="#ffffff" stop-opacity="0"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.12"/>
+                </radialGradient>
+              </defs>
+              <rect width="400" height="400" fill="url(#fg2bg)"/>
+              <rect width="400" height="400" fill="url(#fg2ring)"/>
+              <g opacity="0.9" stroke="#ffffff" stroke-width="2.5" fill="none">
+                <circle cx="200" cy="185" r="46"/>
+                <circle cx="200" cy="185" r="70" opacity="0.6"/>
+                <circle cx="200" cy="185" r="94" opacity="0.3"/>
+              </g>
+              <g transform="translate(200,185)" fill="#ffffff">
+                <rect x="-16" y="-6" width="32" height="24" rx="6"/>
+                <path d="M-11,-6 v-9 a11,11 0 0 1 22,0 v9" fill="none" stroke="#ffffff" stroke-width="5"/>
+                <circle cx="0" cy="8" r="3.2" fill="#fd1d1d"/>
+              </g>
+              <text x="200" y="322" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif"
+                font-size="19" font-weight="700" fill="#ffffff" letter-spacing="0.5">Your Privacy Matters</text>
+              <text x="200" y="345" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif"
+                font-size="12.5" fill="#ffffff" fill-opacity="0.85" letter-spacing="0.5">INSTAGRAM INDIA · DPDP ACT</text>
+            </svg>
+          </div>
+          <div class="feed-actions">
+            <button aria-label="Like">${this.icon('heart')}</button>
+            <button aria-label="Comment"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button>
+            <button aria-label="Share"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg></button>
+          </div>
+          <div class="feed-caption"><span class="font-semibold">instagram</span> Your privacy matters. Tap the banner above to review your consent settings.</div>
+        </div>
+      </div>
+
+      ${this.tabBar()}
+    `;
+  },
+
+  renderHub() {
+    const scoreDelta = this.state.privacyScore - this.state.previousScore;
+    return `
+      ${this.navBar('Clarity Hub')}
+      <div class="screen-content">
+        <div class="hub-score-section">
+          <span class="hub-score-label">Privacy Health Score</span>
+          ${this.scoreRing(this.state.privacyScore)}
+          ${scoreDelta !== 0 ? `<span class="hub-score-change">${scoreDelta > 0 ? '↑' : '↓'} ${Math.abs(scoreDelta)} points</span>` : ''}
+          <p class="text-sm text-secondary" style="text-align:center;max-width:280px;line-height:1.5;">
+            Your score reflects how well your privacy settings match your preferences. Review permissions to improve it.
+          </p>
+          <button class="btn btn--primary btn--sm" data-action="open-score">View Score Details</button>
+        </div>
+
+        <div class="section-header">
+          <span class="section-title">Consent Health</span>
+        </div>
+        <div style="padding:0 16px 16px;">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span class="text-sm text-secondary">Active Permissions</span>
+              <span class="text-sm font-semibold">${this.countActivePermissions()}</span>
+            </div>
+            <div class="progress-bar"><div class="progress-bar-fill" style="width:${this.countActivePermissions() / this.countTotalPermissions() * 100}%"></div></div>
+            <p class="text-xs text-tertiary" style="margin-top:8px;">${this.countWithdrawnPermissions()} permissions withdrawn</p>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <span class="section-title">Recent Privacy Activity</span>
+          <button class="section-action" data-action="open-history">See all</button>
+        </div>
+        ${this.state.consentHistory.slice(0, 3).map(h => `
+          <div class="activity-item">
+            <div class="activity-dot activity-dot--${h.type}"></div>
+            <div>
+              <div class="text-base">${h.title}</div>
+              <div class="text-sm text-secondary">${h.date}</div>
+            </div>
+          </div>
+        `).join('')}
+
+        <div class="section-header">
+          <span class="section-title">Recommended Actions</span>
+        </div>
+        ${RECOMMENDED_ACTIONS.map(ra => `
+          <div class="recommended-action" data-action="${ra.action === 'manage-consent' ? 'scroll-to-category' : 'open-hub'}" data-param="${ra.category || ''}">
+            <div style="flex:1;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px;">
+                <span class="text-base">${ra.title}</span>
+                <span class="priority-badge priority-badge--${ra.priority}">${ra.priority}</span>
+              </div>
+              <div class="text-sm text-secondary">${ra.description}</div>
+            </div>
+            ${this.icon('chevron')}
+          </div>
+        `).join('')}
+
+        <div class="section-header">
+          <span class="section-title">Privacy Timeline</span>
+        </div>
+        <div style="padding:0 16px 8px;">
+          <div class="card card--interactive" data-action="open-history">
+            <div class="text-sm text-secondary" style="margin-bottom:8px;">Last 30 days</div>
+            ${this.state.consentHistory.slice(0, 2).map(h => `
+              <div style="display:flex;gap:8px;padding:4px 0;">
+                <div class="activity-dot activity-dot--${h.type}" style="margin-top:5px;"></div>
+                <div class="text-sm">${h.title} <span class="text-tertiary">· ${h.date}</span></div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="section-header">
+          <span class="section-title">Manage</span>
+        </div>
+        <div class="hub-grid">
+          <div class="hub-grid-item" data-action="open-consent" role="button" tabindex="0">
+            <div class="hub-grid-icon">${this.icon('settings')}</div>
+            <span class="hub-grid-label">Manage Permissions</span>
+          </div>
+          <div class="hub-grid-item" data-action="open-history" role="button" tabindex="0">
+            <div class="hub-grid-icon">${this.icon('history')}</div>
+            <span class="hub-grid-label">Consent History</span>
+          </div>
+          <div class="hub-grid-item" data-action="open-download" role="button" tabindex="0">
+            <div class="hub-grid-icon">${this.icon('download')}</div>
+            <span class="hub-grid-label">Download My Data</span>
+          </div>
+          <div class="hub-grid-item" data-action="open-delete" role="button" tabindex="0">
+            <div class="hub-grid-icon" style="color:var(--ig-error);">${this.icon('trash')}</div>
+            <span class="hub-grid-label">Delete My Data</span>
+          </div>
+          <div class="hub-grid-item" data-action="open-faq" role="button" tabindex="0">
+            <div class="hub-grid-icon">${this.icon('shield')}</div>
+            <span class="hub-grid-label">Privacy FAQ</span>
+          </div>
+          <div class="hub-grid-item" data-action="open-data-usage" role="button" tabindex="0">
+            <div class="hub-grid-icon">${this.icon('chart')}</div>
+            <span class="hub-grid-label">Data Usage Summary</span>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <span class="section-title">Recent Policy Updates</span>
+          <button class="section-action" data-action="open-policy">See all</button>
+        </div>
+        ${POLICY_UPDATES.slice(0, 2).map(pu => `
+          <div class="policy-item" data-action="open-policy">
+            ${pu.isNew ? '<span class="policy-badge">New</span>' : ''}
+            <div class="text-base font-semibold">${pu.title}</div>
+            <div class="text-sm text-secondary">${pu.date} · v${pu.version}</div>
+          </div>
+        `).join('')}
+
+        <div class="section-header">
+          <span class="section-title text-tertiary" style="font-size:12px;">Prototype Controls</span>
+        </div>
+        <div style="padding:0 16px 32px;display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn btn--secondary btn--sm" data-action="simulate-error">Error: Unable to Save</button>
+          <button class="btn btn--secondary btn--sm" data-action="simulate-conflict">Error: Conflict</button>
+          <button class="btn btn--secondary btn--sm" data-action="open-empty-history">Empty: No History</button>
+          <button class="btn btn--secondary btn--sm" data-action="toggle-offline">Toggle Offline</button>
+        </div>
+      </div>
+    `;
+  },
+
+  renderPrivacyScore() {
+    const factors = [
+      { label: 'Permissions Reviewed', value: 85, status: 'good' },
+      { label: 'Optional Permissions Minimized', value: this.countWithdrawnPermissions() > 2 ? 90 : 60, status: this.countWithdrawnPermissions() > 2 ? 'good' : 'fair' },
+      { label: 'Consent History Active', value: 75, status: 'good' },
+      { label: 'Policy Acknowledgment', value: 100, status: 'good' },
+      { label: 'Two-Factor Authentication', value: 0, status: 'missing' }
+    ];
+
+    return `
+      ${this.navBar('Privacy Health Score')}
+      <div class="screen-content">
+        <div class="hub-score-section">
+          ${this.scoreRing(this.state.privacyScore)}
+          <p class="text-base text-secondary" style="text-align:center;max-width:300px;line-height:1.5;">
+            ${this.getScoreExplanation()}
+          </p>
+        </div>
+
+        <div class="section-header">
+          <span class="section-title">Score Factors</span>
+        </div>
+        ${factors.map(f => `
+          <div style="padding:12px 16px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+              <span class="text-base">${f.label}</span>
+              <span class="text-sm ${f.status === 'good' ? 'text-success' : f.status === 'missing' ? 'text-error' : 'text-warning'}">
+                ${f.status === 'good' ? 'Good' : f.status === 'missing' ? 'Not set up' : 'Fair'}
+              </span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-bar-fill" style="width:${f.value}%;${f.status === 'missing' ? 'background:var(--ig-border);' : ''}"></div>
+            </div>
+          </div>
+        `).join('')}
+
+        <div class="section-header">
+          <span class="section-title">How to Improve</span>
+        </div>
+        <div style="padding:0 16px 24px;">
+          <div class="card">
+            <div class="list-item" style="padding:8px 0;" data-action="open-consent">
+              <div class="list-item-content">
+                <div class="list-item-title">Review optional permissions</div>
+                <div class="list-item-subtitle">Disable permissions you don't need</div>
+              </div>
+              ${this.icon('chevron')}
+            </div>
+            <div class="list-item" style="padding:8px 0;" data-action="open-history">
+              <div class="list-item-content">
+                <div class="list-item-title">Check consent history</div>
+                <div class="list-item-subtitle">Review recent changes to your settings</div>
+              </div>
+              ${this.icon('chevron')}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  renderManageConsent() {
+    const pendingCount = this.state.pendingChanges.length;
+    return `
+      ${this.navBar('Manage Consent')}
+      <div class="screen-content screen-content--footer">
+        <p class="text-sm text-secondary" style="padding:12px 16px;line-height:1.5;">
+          Control how Instagram uses your data. Required permissions are needed for core features. All optional permissions can be withdrawn at any time.
+        </p>
+
+        ${this.state.permissions.map(cat => `
+          <div class="consent-category ${this.state.expandedCategories.has(cat.id) ? 'expanded' : ''}" data-expand="${cat.id}" data-expand-type="category">
+            <div class="consent-category-header">
+              <div class="consent-category-icon">${this.icon(cat.icon)}</div>
+              <div class="consent-category-info">
+                <div class="consent-category-name">${cat.name}</div>
+                <div class="consent-category-count">${cat.permissions.length} permission${cat.permissions.length > 1 ? 's' : ''}</div>
+              </div>
+              <span class="chevron" style="transition:transform 0.25s;${this.state.expandedCategories.has(cat.id) ? 'transform:rotate(90deg);' : ''}">${this.icon('chevron')}</span>
+            </div>
+            ${cat.permissions.map(perm => `
+              <div class="consent-permission">
+                <div class="permission-row">
+                  <div class="permission-header">
+                    <div>
+                      <div class="permission-name">${perm.name}</div>
+                      <div class="permission-purpose">${perm.purpose}</div>
+                      <span class="permission-status permission-status--${perm.required ? 'required' : perm.status ? 'on' : 'off'}">
+                        ${perm.required ? 'Required' : perm.status ? 'Granted' : 'Withdrawn'}
+                      </span>
+                    </div>
+                    <label class="toggle" aria-label="Toggle ${perm.name}">
+                      <input type="checkbox" ${perm.status ? 'checked' : ''} ${perm.required ? 'disabled' : ''}
+                        data-permission-id="${perm.id}" data-category-id="${cat.id}">
+                      <div class="toggle-track"><div class="toggle-thumb"></div></div>
+                    </label>
+                  </div>
+                  <button class="learn-more-btn" aria-expanded="false">Learn more</button>
+                  <div class="permission-details">
+                    <strong>Why Instagram needs this:</strong> ${perm.whyNeeded}<br><br>
+                    ${perm.learnMore}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="sticky-footer">
+        <button class="btn btn--primary btn--full" id="review-btn" data-action="review-changes"
+          ${pendingCount === 0 ? 'disabled' : ''}>
+          ${pendingCount > 0 ? `Review ${pendingCount} Change${pendingCount > 1 ? 's' : ''}` : 'No Changes'}
+        </button>
+      </div>
+    `;
+  },
+
+  renderReviewChanges() {
+    const now = new Date();
+    return `
+      ${this.navBar('Review Changes')}
+      <div class="screen-content screen-content--footer">
+        <p class="text-sm text-secondary" style="padding:12px 16px;line-height:1.5;">
+          Please review your consent changes before saving. These changes will take effect immediately.
+        </p>
+
+        ${this.state.pendingChanges.map((change, i) => `
+          <div class="review-change">
+            <div class="review-change-header">Change ${i + 1} of ${this.state.pendingChanges.length}</div>
+            <div class="text-base font-semibold" style="margin-bottom:12px;">${change.name}</div>
+
+            <div class="review-permission-flow">
+              <div class="review-status review-status--old">
+                <div class="review-status-label">Previous</div>
+                <div class="review-status-value">${change.oldStatus ? 'Granted' : 'Withdrawn'}</div>
+              </div>
+              <div class="review-arrow">${this.icon('arrow')}</div>
+              <div class="review-status review-status--new">
+                <div class="review-status-label">New</div>
+                <div class="review-status-value">${change.newStatus ? 'Granted' : 'Withdrawn'}</div>
+              </div>
+            </div>
+
+            <div class="review-impact">
+              <div class="review-impact-item">
+                <span class="review-impact-label">Reason</span>
+                <span>User-initiated change via Clarity Hub</span>
+              </div>
+              <div class="review-impact-item">
+                <span class="review-impact-label">Business impact</span>
+                <span>${change.newStatus ? 'Full feature functionality enabled' : 'Some features may be limited'}</span>
+              </div>
+              <div class="review-impact-item">
+                <span class="review-impact-label">Privacy impact</span>
+                <span>${change.newStatus ? 'Additional data collection enabled' : 'Data collection stopped for this permission'}</span>
+              </div>
+              <div class="review-impact-item">
+                <span class="review-impact-label">App changes</span>
+                <span>${this.getAppImpact(change)}</span>
+              </div>
+            </div>
+
+            <div class="review-meta">
+              <div style="display:flex;justify-content:space-between;">
+                <span class="text-tertiary">Consent timestamp</span>
+                <span>${now.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;">
+                <span class="text-tertiary">Version</span>
+                <span>${CONSENT_VERSION}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;">
+                <span class="text-tertiary">Processing time</span>
+                <span>Immediate</span>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="sticky-footer" style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn btn--primary btn--full" data-action="confirm-changes">Confirm Changes</button>
+        <button class="btn btn--ghost btn--full" data-action="go-back">Go Back & Edit</button>
+      </div>
+    `;
+  },
+
+  renderSuccess() {
+    const receipt = this.state.lastReceipt;
+    const ts = receipt ? new Date(receipt.timestamp) : new Date();
+    return `
+      <div class="success-screen">
+        <div class="success-icon" role="img" aria-label="Success">${this.icon('check')}</div>
+        <h2 class="success-title">Changes Saved</h2>
+        <p class="success-subtitle">Your consent preferences have been updated. A digital receipt has been generated for your records.</p>
+
+        <div class="success-details">
+          <div class="success-detail-row">
+            <span class="text-secondary">Consent Receipt</span>
+            <span class="text-success font-semibold">Generated</span>
+          </div>
+          <div class="success-detail-row">
+            <span class="text-secondary">Timestamp</span>
+            <span>${ts.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</span>
+          </div>
+          <div class="success-detail-row">
+            <span class="text-secondary">Privacy Score</span>
+            <span class="text-success font-semibold">${this.state.privacyScore} / 100 ↑</span>
+          </div>
+          <div class="success-detail-row">
+            <span class="text-secondary">Receipt ID</span>
+            <span class="text-sm">${receipt?.id || '—'}</span>
+          </div>
+        </div>
+
+        <div class="success-actions">
+          <button class="btn btn--primary btn--full" data-action="open-receipt">View Receipt</button>
+          <button class="btn btn--secondary btn--full" data-action="download-pdf">Download Receipt</button>
+          <button class="btn btn--ghost btn--full" data-action="return-hub">Return to Dashboard</button>
+        </div>
+      </div>
+    `;
+  },
+
+  renderReceipt() {
+    const r = this.state.lastReceipt;
+    if (!r) return `${this.navBar('Consent Receipt')}<div class="empty-state"><div class="empty-title">No receipt available</div></div>`;
+
+    const ts = new Date(r.timestamp);
+    return `
+      ${this.navBar('Consent Receipt', { rightAction: 'export-receipt', rightLabel: 'Export' })}
+      <div class="screen-content">
+        <div class="receipt">
+          <div class="receipt-header">
+            <div class="receipt-logo">Instagram</div>
+            <div class="receipt-type">Digital Consent Receipt</div>
+          </div>
+          <div class="receipt-body">
+            <div class="receipt-row">
+              <span class="receipt-row-label">Consent ID</span>
+              <span class="font-semibold">${r.id}</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-row-label">Timestamp</span>
+              <span>${ts.toLocaleString('en-IN', { dateStyle: 'full', timeStyle: 'medium' })}</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-row-label">Version</span>
+              <span>${r.version}</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-row-label">Policy Version</span>
+              <span>${r.policyVersion}</span>
+            </div>
+
+            ${r.granted.length > 0 ? `
+              <div class="receipt-section">
+                <div class="receipt-section-title">Permissions Granted</div>
+                ${r.granted.map(p => `
+                  <div class="receipt-permission"><span class="text-success">✓</span> ${p}</div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${r.withdrawn.length > 0 ? `
+              <div class="receipt-section">
+                <div class="receipt-section-title">Permissions Withdrawn</div>
+                ${r.withdrawn.map(p => `
+                  <div class="receipt-permission"><span class="text-warning">✕</span> ${p}</div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+          <div class="receipt-footer">
+            This receipt is generated under the Digital Personal Data Protection Act, 2023.<br>
+            Instagram · Meta Platforms, Inc. · India
+          </div>
+        </div>
+
+        <div style="padding:0 16px 24px;display:flex;flex-direction:column;gap:8px;">
+          <button class="btn btn--primary btn--full" data-action="download-pdf">${this.icon('download')} Download PDF</button>
+          <button class="btn btn--secondary btn--full" data-action="export-receipt">Export as JSON</button>
+        </div>
+      </div>
+    `;
+  },
+
+  renderConsentHistory() {
+    const grouped = {};
+    this.state.consentHistory.forEach(h => {
+      if (!grouped[h.date]) grouped[h.date] = [];
+      grouped[h.date].push(h);
+    });
+
+    return `
+      ${this.navBar('Consent History')}
+      <div class="screen-content">
+        <div class="timeline">
+          ${Object.entries(grouped).map(([date, events]) => `
+            <div class="timeline-group">
+              <div class="timeline-date">${date}</div>
+              ${events.map((h, i) => `
+                <div class="timeline-event ${this.state.expandedTimeline.has(h.id) ? 'expanded' : ''}"
+                  data-expand="${h.id}" data-expand-type="timeline" role="button" tabindex="0"
+                  aria-expanded="${this.state.expandedTimeline.has(h.id)}">
+                  <div class="timeline-line">
+                    <div class="timeline-dot timeline-dot--${h.type}"></div>
+                    ${i < events.length - 1 ? '<div class="timeline-connector"></div>' : ''}
+                  </div>
+                  <div class="timeline-content">
+                    <div class="timeline-title">${h.title}</div>
+                    <div class="timeline-desc">${h.description}</div>
+                    <div class="timeline-details">
+                      ${h.details.permission ? `<div><strong>Permission:</strong> ${h.details.permission}</div>` : ''}
+                      ${h.details.previousStatus ? `<div><strong>Previous:</strong> ${h.details.previousStatus}</div>` : ''}
+                      ${h.details.newStatus ? `<div><strong>New status:</strong> ${h.details.newStatus}</div>` : ''}
+                      ${h.details.policyVersion ? `<div><strong>Policy version:</strong> ${h.details.policyVersion}</div>` : ''}
+                      ${h.details.summary ? `<div style="margin-top:8px;">${h.details.summary}</div>` : ''}
+                      ${h.details.effectiveDate ? `<div><strong>Effective:</strong> ${h.details.effectiveDate}</div>` : ''}
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  },
+
+  renderDownloadData() {
+    return `
+      ${this.navBar('Download My Data')}
+      <div class="screen-content">
+        <div class="process-screen">
+          <div class="process-icon">${this.icon('download')}</div>
+          <h2 class="process-title">Preparing Archive</h2>
+          <p class="process-desc">We're compiling your Instagram data into a downloadable archive. You'll receive an email when it's ready.</p>
+
+          <div class="process-progress">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span class="text-sm text-secondary">Progress</span>
+              <span class="text-sm font-semibold" data-download-percent>0%</span>
+            </div>
+            <div class="progress-bar progress-bar--animated">
+              <div class="progress-bar-fill download-progress-fill" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="process-stats">
+            <div class="process-stat">
+              <span class="text-secondary">Estimated file size</span>
+              <span class="font-semibold">~1.4 GB</span>
+            </div>
+            <div class="process-stat">
+              <span class="text-secondary">Delivery method</span>
+              <span>Email link</span>
+            </div>
+            <div class="process-stat">
+              <span class="text-secondary">Estimated time</span>
+              <span>15–30 minutes</span>
+            </div>
+            <div class="process-stat">
+              <span class="text-secondary">Link expires in</span>
+              <span>4 days</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <span class="section-title">What's included</span>
+        </div>
+        ${DATA_USAGE_SUMMARY.map(d => `
+          <div class="data-usage-item">
+            <span class="data-usage-label">${d.label}</span>
+            <div class="data-usage-meta">
+              <div class="data-usage-size">${d.size}</div>
+              <div class="data-usage-count">${d.items.toLocaleString()} items</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  },
+
+  renderDeleteData() {
+    if (this.state.deleteStep === 0) {
+      return `
+        ${this.navBar('Delete My Data')}
+        <div class="screen-content screen-content--footer">
+          <div class="warning-box">
+            <div class="warning-box-title">${this.icon('alert')} Warning</div>
+            <div class="warning-box-text">
+              Deleting your data is permanent and cannot be undone after the recovery period. Please read carefully before proceeding.
+            </div>
+          </div>
+
+          <div class="section-header"><span class="section-title">What will happen</span></div>
+          <ul class="warning-list" style="padding:0 16px 16px 32px;">
+            <li>All your posts, stories, reels, and messages will be permanently deleted</li>
+            <li>Your profile, followers, and following lists will be removed</li>
+            <li>Connected third-party apps will lose access to your data</li>
+            <li>Your username will become available for others to use</li>
+            <li>Consent records will be archived per DPDP Act requirements</li>
+          </ul>
+
+          <div class="section-header"><span class="section-title">Recovery Period</span></div>
+          <div style="padding:0 16px;">
+            <div class="card">
+              <p class="text-sm" style="line-height:1.5;">
+                You have <strong>30 days</strong> to recover your account after requesting deletion. Log in within this period to cancel the deletion. After 30 days, deletion is final and irreversible.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sticky-footer" style="display:flex;flex-direction:column;gap:8px;">
+          <button class="btn btn--danger btn--full" data-action="confirm-delete">Delete My Data</button>
+          <button class="btn btn--ghost btn--full" data-action="go-back">Cancel</button>
+        </div>
+      `;
+    }
+    return this.renderDeleteProcessing();
+  },
+
+  renderDeleteProcessing() {
+    return `
+      ${this.navBar('Delete My Data')}
+      <div class="process-screen" style="min-height:60vh;">
+        <div class="spinner" style="width:48px;height:48px;border-width:3px;margin-bottom:24px;"></div>
+        <h2 class="process-title">Processing Deletion</h2>
+        <p class="process-desc">Your deletion request is being processed. This may take a few moments.</p>
+        <div class="progress-bar progress-bar--animated" style="width:100%;">
+          <div class="progress-bar-fill" style="width:65%"></div>
+        </div>
+      </div>
+    `;
+  },
+
+  renderDeleteComplete() {
+    return `
+      ${this.navBar('Delete My Data')}
+      <div class="success-screen">
+        <div class="success-icon" style="background:rgba(88,195,34,0.15);">${this.icon('check')}</div>
+        <h2 class="success-title">Deletion Requested</h2>
+        <p class="success-subtitle">Your account is scheduled for deletion. You have 30 days to recover it by logging back in.</p>
+        <div class="success-details">
+          <div class="success-detail-row">
+            <span class="text-secondary">Recovery deadline</span>
+            <span>${new Date(Date.now() + 30 * 86400000).toLocaleDateString('en-IN', { dateStyle: 'long' })}</span>
+          </div>
+          <div class="success-detail-row">
+            <span class="text-secondary">Status</span>
+            <span class="text-warning font-semibold">Pending deletion</span>
+          </div>
+        </div>
+        <button class="btn btn--primary btn--full" data-action="return-hub">Return to Dashboard</button>
+      </div>
+    `;
+  },
+
+  renderFaq() {
+    return `
+      ${this.navBar('Privacy FAQ')}
+      <div class="screen-content">
+        ${PRIVACY_FAQ.map((faq, i) => `
+          <div class="faq-item ${this.state.expandedFaq.has(`faq-${i}`) ? 'expanded' : ''}"
+            data-expand="faq-${i}" data-expand-type="faq">
+            <div class="faq-question" role="button" tabindex="0" aria-expanded="${this.state.expandedFaq.has(`faq-${i}`)}">
+              <span>${faq.q}</span>
+              <span class="faq-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+            </div>
+            <div class="faq-answer">${faq.a}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  },
+
+  renderDataUsage() {
+    const total = '1.4 GB';
+    return `
+      ${this.navBar('Data Usage Summary')}
+      <div class="screen-content">
+        <div style="padding:16px;text-align:center;">
+          <div class="text-2xl font-bold">${total}</div>
+          <div class="text-sm text-secondary">Total data stored</div>
+        </div>
+
+        ${DATA_USAGE_SUMMARY.map(d => `
+          <div class="data-usage-item">
+            <span class="data-usage-label">${d.label}</span>
+            <div class="data-usage-meta">
+              <div class="data-usage-size">${d.size}</div>
+              <div class="data-usage-count">${d.items.toLocaleString()} items</div>
+            </div>
+          </div>
+        `).join('')}
+
+        <div style="padding:16px;">
+          <button class="btn btn--primary btn--full" data-action="open-download">Download My Data</button>
+        </div>
+      </div>
+    `;
+  },
+
+  renderPolicyUpdates() {
+    return `
+      ${this.navBar('Policy Updates')}
+      <div class="screen-content">
+        ${POLICY_UPDATES.map(pu => `
+          <div class="policy-item">
+            ${pu.isNew ? '<span class="policy-badge">New</span>' : ''}
+            <div class="text-base font-semibold" style="margin-bottom:4px;">${pu.title}</div>
+            <div class="text-sm text-secondary" style="margin-bottom:8px;">${pu.date} · Version ${pu.version}</div>
+            <p class="text-sm" style="line-height:1.5;color:var(--ig-text-secondary);">${pu.summary}</p>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  },
+
+  renderErrorSave() {
+    return `
+      ${this.navBar('Unable to Save')}
+      <div class="error-state" style="min-height:60vh;">
+        <div class="error-icon">${this.icon('alert')}</div>
+        <h2 class="text-lg font-semibold" style="margin-bottom:8px;">Unable to Save Changes</h2>
+        <p class="text-base text-secondary" style="line-height:1.5;max-width:280px;margin-bottom:24px;">
+          We couldn't save your consent changes. Please check your connection and try again.
+        </p>
+        <div style="width:100%;padding:0 16px;display:flex;flex-direction:column;gap:8px;">
+          <button class="btn btn--primary btn--full" data-action="retry-save">Retry</button>
+          <button class="btn btn--ghost btn--full" data-action="go-back">Go Back</button>
+        </div>
+      </div>
+    `;
+  },
+
+  renderErrorConflict() {
+    return `
+      ${this.navBar('Conflict Detected')}
+      <div class="error-state" style="min-height:60vh;">
+        <div class="error-icon" style="background:rgba(246,184,0,0.15);color:var(--ig-warning);">${this.icon('alert')}</div>
+        <h2 class="text-lg font-semibold" style="margin-bottom:8px;">Settings Conflict</h2>
+        <p class="text-base text-secondary" style="line-height:1.5;max-width:280px;margin-bottom:8px;">
+          Your consent settings were updated on another device. Please review the latest state before saving.
+        </p>
+        <p class="text-sm text-tertiary" style="margin-bottom:24px;">Last synced: 2 minutes ago</p>
+        <div style="width:100%;padding:0 16px;display:flex;flex-direction:column;gap:8px;">
+          <button class="btn btn--primary btn--full" data-action="open-consent">Review Latest Settings</button>
+          <button class="btn btn--ghost btn--full" data-action="go-back">Dismiss</button>
+        </div>
+      </div>
+    `;
+  },
+
+  renderEmptyHistory() {
+    return `
+      ${this.navBar('Consent History')}
+      <div class="empty-state" style="min-height:60vh;">
+        <div class="empty-icon">${this.icon('history')}</div>
+        <h2 class="empty-title">No History Yet</h2>
+        <p class="empty-desc">Your consent changes and policy updates will appear here as you manage your privacy settings.</p>
+        <button class="btn btn--primary btn--sm" data-action="open-consent" style="margin-top:16px;">Manage Permissions</button>
+      </div>
+    `;
+  },
+
+  /* ─── HELPERS ─── */
+
+  countActivePermissions() {
+    let count = 0;
+    this.state.permissions.forEach(c => c.permissions.forEach(p => { if (p.status) count++; }));
+    return count;
+  },
+
+  countTotalPermissions() {
+    let count = 0;
+    this.state.permissions.forEach(c => count += c.permissions.length);
+    return count;
+  },
+
+  countWithdrawnPermissions() {
+    let count = 0;
+    this.state.permissions.forEach(c => c.permissions.forEach(p => { if (!p.status && !p.required) count++; }));
+    return count;
+  },
+
+  getScoreExplanation() {
+    const score = this.state.privacyScore;
+    if (score >= 90) return 'Excellent! Your privacy settings are well-optimized. You\'ve minimized optional data sharing while keeping features you need.';
+    if (score >= 75) return 'Good progress. Your privacy settings are mostly aligned with best practices. Review remaining optional permissions to improve further.';
+    if (score >= 60) return 'Fair. Consider reviewing your optional permissions to reduce unnecessary data sharing and improve your score.';
+    return 'Your privacy settings could use attention. We recommend reviewing all optional permissions in the Clarity Hub.';
+  },
+
+  getAppImpact(change) {
+    const impacts = {
+      ads_personalization: change.newStatus ? 'Ads will be personalized based on your activity' : 'Ads will be less relevant but still shown',
+      feed_personalization: change.newStatus ? 'Feed will be ranked by relevance' : 'Feed will show posts chronologically',
+      precise_location: change.newStatus ? 'Location features enabled in Stories and posts' : 'Location tagging will be unavailable',
+      contact_sync: change.newStatus ? 'Friend suggestions from contacts enabled' : 'Contact-based friend discovery disabled',
+      off_platform_activity: change.newStatus ? 'Off-platform activity used for ad targeting' : 'Off-platform activity excluded from ads'
+    };
+    return impacts[change.permissionId] || (change.newStatus ? 'Feature fully enabled' : 'Feature functionality reduced');
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => App.init());
+
+</script>
+</body>
+</html>
